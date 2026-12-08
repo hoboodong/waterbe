@@ -4,32 +4,11 @@ Waterbe 업무를 시작할 때 [WATERBE_GUIDE.md](WATERBE_GUIDE.md)에서 해�
 
 새 세션 시작·기존 세션 재개 시 먼저 [세션 시작 최신 커밋 확인](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#세션-시작-최신-커밋-확인)을 실행한다. 확인 실패를 최신 상태로 간주하지 않는다.
 
-## 지침 연결
+## 업무 입구
 
-| 작업 | 먼저 읽을 문서 |
-| --- | --- |
-| 전체 업무 지침 찾기 | [WATERBE_GUIDE.md](WATERBE_GUIDE.md) |
-| MCP로 업무 지침·기능 찾기 | [워터비 MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md) |
-| 상시 워커와 요청형 작업의 실행 장소 | [운영 실행 기준](docs/guides/OPERATING_EXECUTION_GUIDE.md) |
-| 수파·중앙·CASPi 통합 점검 | [통합 시스템 점검](docs/guides/SYSTEM_CHECK_GUIDE.md) |
-| 씽크패드 중앙 점검·복구·코덱스 관리 | [중앙 관리 지침](docs/guides/THINKPAD_CENTRAL_MANAGEMENT_GUIDE.md) |
-| 출처별 데이터 워커 책임·저장 계약 | [데이터 워커 구성](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md#데이터-워커-구성--출처별-관리) |
-| 에이전트 공통 API 발견·사용 | [API 사용 입구](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md#에이전트-공통-api-진입점) |
-| 프로그램 구성·프로젝트별 책임 | [프로그램 역할 지침](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md) |
-| 매장 생산·저울누계·할인·매출 종합 조회 | [통합 운영 조회 지침](docs/guides/DAILY_STORE_REPORT_GUIDE.md) |
-| 매장과 시코드 운영상품 | [매장·상품 지침](docs/guides/STORE_PRODUCTS_GUIDE.md) |
-| 문어행사팀 신규 등록·연결 | [문어행사팀 추가 작업](docs/plans/MOONER_ONBOARDING.md) |
-| 재료, 레시피와 원가 | [레시피·원가 지침](docs/guides/RECIPES_COST_GUIDE.md) |
-| 시코드 앱과 CL-5200 저울 | [시코드·저울 연결 지침](docs/guides/SEACODE_SCALE_GUIDE.md) |
-| 품질검사·다이버시점검과 원라벨 확인 | [품질관리솔루션 운영 지침](docs/guides/QUALITY_COMPLIANCE_GUIDE.md) |
-| 품질점검 워커 구성(기획·미구현) | [품질점검 워커 지침](docs/guides/QUALITY_CHECK_WORKER_GUIDE.md) |
-| 생산량과 생산실적 | [생산량 지침](docs/guides/PRODUCTION_GUIDE.md) |
-| 재고와 입고 | [재고·입고 지침](docs/guides/INVENTORY_INBOUND_GUIDE.md) |
-| YAML 작성과 검증 | [공통 데이터 작성·검증 지침](docs/guides/DATA_RULES_GUIDE.md) |
-| 직원과 일정 | [PERSONNEL_GUIDE.md](PERSONNEL_GUIDE.md) |
-| 매출 조회와 동기화 | [instances/sales/README.md](instances/sales/README.md) |
-| 월계점 일일 운영기록 | [WOLGYE_DAILY_OPERATIONS_GUIDE.md](WOLGYE_DAILY_OPERATIONS_GUIDE.md) |
-| 클래스, 필드와 제약조건 | [schema.yaml](schema.yaml) |
+업무별 연결은 [WATERBE_GUIDE.md](WATERBE_GUIDE.md) 한 곳에서 관리한다.
+작업이 끝나면 [관련 지침 갱신과 연결 검사](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#업무-변경과-지침을-함께-완료하기)를 함께 수행한다.
+문서·코드·검증 자료의 공유 범위는 [GitHub 관리 지침](docs/guides/GITHUB_MANAGEMENT_GUIDE.md)을 따른다.
 
 ## 공통 원칙
 

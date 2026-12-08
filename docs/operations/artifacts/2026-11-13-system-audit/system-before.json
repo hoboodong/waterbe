@@ -1,0 +1,622 @@
+{
+  "operation": "system.check",
+  "checked_at": "2026-11-13T05:11:33.368331+00:00",
+  "status": "partial",
+  "supabase": {
+    "route": "local_direct_supabase_cli",
+    "platform": {
+      "status": "available",
+      "checked_at": "2026-11-13T05:11:27.693857+00:00",
+      "elapsed_seconds": 2.454,
+      "project_status": "ACTIVE_HEALTHY"
+    },
+    "database": {
+      "status": "available",
+      "checked_at": "2026-11-13T05:11:33.367328+00:00",
+      "elapsed_seconds": 5.671,
+      "evidence": {
+        "checked_at": "2026-11-13T05:11:32.347217+00:00",
+        "connections": 24,
+        "active_queries": 1,
+        "waiting_locks": 0,
+        "oldest_active_seconds": 23957.836712,
+        "database_bytes": 816589971
+      }
+    },
+    "app_rest_verified": false,
+    "io_budget_verified": false
+  },
+  "central": {
+    "route": "ssh_thinkpad",
+    "connection": {
+      "status": "available",
+      "checked_at": "2026-11-13T05:11:31.851354+00:00",
+      "elapsed_seconds": 6.625
+    },
+    "data": {
+      "checked_at": "2026-11-13T05:11:31.838358+00:00",
+      "manager": {
+        "status": "available",
+        "checked_at": "2026-11-13T05:11:25.801681+00:00",
+        "elapsed_seconds": 0.196,
+        "components": {
+          "history": {
+            "Id": "waterbe-history.service",
+            "ActiveState": "active",
+            "SubState": "running",
+            "ExecMainStatus": "0",
+            "ActiveEnterTimestamp": "Fri 2026-10-23 18:00:16 KST"
+          },
+          "read": {
+            "Id": "caspi-remote-read.service",
+            "ActiveState": "active",
+            "SubState": "running",
+            "ExecMainStatus": "0",
+            "ActiveEnterTimestamp": "Wed 2026-10-21 13:57:07 KST"
+          },
+          "supervisor": {
+            "Id": "cas-supervisor.service",
+            "ActiveState": "active",
+            "SubState": "running",
+            "ExecMainStatus": "0",
+            "ActiveEnterTimestamp": "Fri 2026-11-13 11:15:29 KST"
+          },
+          "aggregate": {
+            "Id": "cas-aggregate-sync.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 14:10:13 KST",
+            "ActiveEnterTimestamp": "Wed 2026-10-21 13:57:07 KST",
+            "last_run": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "1",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 14:10:34 KST"
+            }
+          },
+          "receipts": {
+            "Id": "caspi-receipt-sync.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 14:10:39 KST",
+            "ActiveEnterTimestamp": "Tue 2026-11-10 09:18:43 KST",
+            "last_run": {
+              "ActiveState": "failed",
+              "ExecMainStatus": "1",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 14:11:08 KST"
+            }
+          },
+          "reporter": {
+            "Id": "cas-telegram-reporter.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 14:11:24 KST",
+            "ActiveEnterTimestamp": "Fri 2026-11-06 13:01:46 KST",
+            "last_run": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 14:11:25 KST"
+            }
+          },
+          "health": {
+            "Id": "waterbe-central-health.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 14:11:03 KST",
+            "ActiveEnterTimestamp": "Wed 2026-10-21 13:57:07 KST",
+            "last_run": {
+              "ActiveState": "failed",
+              "ExecMainStatus": "1",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 14:11:03 KST"
+            }
+          },
+          "backup": {
+            "Id": "waterbe-central-backup.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 03:30:00 KST",
+            "ActiveEnterTimestamp": "Fri 2026-10-23 17:49:17 KST",
+            "last_run": {
+              "ActiveState": "inactive",
+              "ExecMainStatus": "0",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 04:15:57 KST"
+            }
+          },
+          "sync": {
+            "Id": "waterbe-repo-sync.timer",
+            "ActiveState": "active",
+            "SubState": "waiting",
+            "LastTriggerUSec": "Fri 2026-11-13 14:11:21 KST",
+            "ActiveEnterTimestamp": "Wed 2026-10-21 13:57:07 KST",
+            "last_run": {
+              "ActiveState": "failed",
+              "ExecMainStatus": "1",
+              "ExecMainExitTimestamp": "Fri 2026-11-13 14:11:22 KST"
+            }
+          }
+        }
+      },
+      "history": {
+        "status": "available",
+        "checked_at": "2026-11-13T05:11:25.802566+00:00",
+        "coverage": [
+          {
+            "source": "products_wangsimni",
+            "checked_at": "2026-11-13T05:08:05.844497+00:00",
+            "success_at": "2026-11-13T05:08:05.844497+00:00",
+            "status": "available",
+            "age_seconds": 200,
+            "freshness": "recent"
+          },
+          {
+            "source": "print_records_wangsimni",
+            "checked_at": "2026-11-13T05:08:06.109315+00:00",
+            "success_at": "2026-11-13T05:08:06.109315+00:00",
+            "status": "available",
+            "age_seconds": 200,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_product_snapshots_wangsimni",
+            "checked_at": "2026-11-13T05:08:06.371843+00:00",
+            "success_at": "2026-11-13T05:08:06.371843+00:00",
+            "status": "available",
+            "age_seconds": 199,
+            "freshness": "recent"
+          },
+          {
+            "source": "products_mapo",
+            "checked_at": "2026-11-13T05:08:06.607522+00:00",
+            "success_at": "2026-11-13T05:08:06.607522+00:00",
+            "status": "available",
+            "age_seconds": 199,
+            "freshness": "recent"
+          },
+          {
+            "source": "print_records_mapo",
+            "checked_at": "2026-11-13T05:08:06.814450+00:00",
+            "success_at": "2026-11-13T05:08:06.814450+00:00",
+            "status": "available",
+            "age_seconds": 199,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_product_snapshots_mapo",
+            "checked_at": "2026-11-13T05:08:07.087226+00:00",
+            "success_at": "2026-11-13T05:08:07.087226+00:00",
+            "status": "available",
+            "age_seconds": 199,
+            "freshness": "recent"
+          },
+          {
+            "source": "products_mia",
+            "checked_at": "2026-11-13T05:08:07.397088+00:00",
+            "success_at": "2026-11-13T05:08:07.397088+00:00",
+            "status": "available",
+            "age_seconds": 198,
+            "freshness": "recent"
+          },
+          {
+            "source": "print_records_mia",
+            "checked_at": "2026-11-13T05:08:07.906503+00:00",
+            "success_at": "2026-11-13T05:08:07.906503+00:00",
+            "status": "available",
+            "age_seconds": 198,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_product_snapshots_mia",
+            "checked_at": "2026-11-13T05:08:08.131710+00:00",
+            "success_at": "2026-11-13T05:08:08.131710+00:00",
+            "status": "available",
+            "age_seconds": 198,
+            "freshness": "recent"
+          },
+          {
+            "source": "products_wolgye",
+            "checked_at": "2026-11-13T05:08:08.369123+00:00",
+            "success_at": "2026-11-13T05:08:08.369123+00:00",
+            "status": "available",
+            "age_seconds": 197,
+            "freshness": "recent"
+          },
+          {
+            "source": "print_records_wolgye",
+            "checked_at": "2026-11-13T05:08:08.586942+00:00",
+            "success_at": "2026-11-13T05:08:08.586942+00:00",
+            "status": "available",
+            "age_seconds": 197,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_product_snapshots_wolgye",
+            "checked_at": "2026-11-13T05:08:08.825105+00:00",
+            "success_at": "2026-11-13T05:08:08.825105+00:00",
+            "status": "available",
+            "age_seconds": 197,
+            "freshness": "recent"
+          },
+          {
+            "source": "products_mooner",
+            "checked_at": "2026-11-13T05:08:09.036156+00:00",
+            "success_at": "2026-11-13T05:08:09.036156+00:00",
+            "status": "available",
+            "age_seconds": 197,
+            "freshness": "recent"
+          },
+          {
+            "source": "print_records_mooner",
+            "checked_at": "2026-11-13T05:08:09.253459+00:00",
+            "success_at": "2026-11-13T05:08:09.253459+00:00",
+            "status": "available",
+            "age_seconds": 197,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_product_snapshots_mooner",
+            "checked_at": "2026-11-13T05:08:09.543532+00:00",
+            "success_at": "2026-11-13T05:08:09.543532+00:00",
+            "status": "available",
+            "age_seconds": 196,
+            "freshness": "recent"
+          },
+          {
+            "source": "scale_text_snapshots",
+            "checked_at": "2026-11-13T05:08:09.853278+00:00",
+            "success_at": "2026-11-13T05:08:09.853278+00:00",
+            "status": "available",
+            "age_seconds": 196,
+            "freshness": "recent"
+          },
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-11-13T05:11:13.685057+00:00",
+            "success_at": "2026-11-13T05:11:13.685057+00:00",
+            "status": "available",
+            "age_seconds": 12,
+            "freshness": "recent"
+          },
+          {
+            "source": "caspi_operation_receipts",
+            "checked_at": "2026-11-13T05:11:13.977789+00:00",
+            "success_at": "2026-11-13T05:11:13.977789+00:00",
+            "status": "available",
+            "age_seconds": 12,
+            "freshness": "recent"
+          },
+          {
+            "source": "namseon_sales_sources",
+            "checked_at": "2026-11-13T05:07:03.983130+00:00",
+            "success_at": "2026-11-13T05:07:03.983130+00:00",
+            "status": "available",
+            "age_seconds": 262,
+            "freshness": "recent"
+          },
+          {
+            "source": "daeyoung_sales_sources",
+            "checked_at": "2026-11-13T05:07:04.252296+00:00",
+            "success_at": "2026-11-13T05:07:04.252296+00:00",
+            "status": "available",
+            "age_seconds": 262,
+            "freshness": "recent"
+          },
+          {
+            "source": "app_release_pointer",
+            "checked_at": "2026-11-13T05:11:14.232458+00:00",
+            "success_at": "2026-11-13T05:11:14.232458+00:00",
+            "status": "available",
+            "age_seconds": 12,
+            "freshness": "recent"
+          },
+          {
+            "source": "waterbe_master_files",
+            "checked_at": "2026-11-13T05:11:15.023910+00:00",
+            "success_at": "2026-11-13T05:11:15.023910+00:00",
+            "status": "available",
+            "age_seconds": 11,
+            "freshness": "recent"
+          }
+        ],
+        "pending": 0,
+        "quarantined": 0,
+        "recent_failures": [
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-11-12T03:32:38.541974+00:00",
+            "category": "server",
+            "http_status": 500
+          },
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-11-07T14:21:54.452300+00:00",
+            "category": "server",
+            "http_status": 500
+          },
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-11-07T09:34:37.091751+00:00",
+            "category": "server",
+            "http_status": 500
+          },
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-11-06T14:21:40.982675+00:00",
+            "category": "server",
+            "http_status": 500
+          },
+          {
+            "source": "products_mooner",
+            "checked_at": "2026-10-26T16:51:30.137346+00:00",
+            "category": "server",
+            "http_status": 502
+          },
+          {
+            "source": "print_records_wangsimni",
+            "checked_at": "2026-10-26T16:51:28.456479+00:00",
+            "category": "server",
+            "http_status": 502
+          },
+          {
+            "source": "print_records_mapo",
+            "checked_at": "2026-10-24T05:11:06.200744+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "products_mapo",
+            "checked_at": "2026-10-24T05:11:06.141259+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "print_records_wangsimni",
+            "checked_at": "2026-10-24T05:11:06.082931+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "products_wangsimni",
+            "checked_at": "2026-10-24T05:11:06.014965+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "caspi_operation_receipts",
+            "checked_at": "2026-10-24T05:07:04.947416+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "operation_diagnostics",
+            "checked_at": "2026-10-24T05:07:04.869313+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "print_records_mooner",
+            "checked_at": "2026-10-24T05:07:04.811861+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "products_mooner",
+            "checked_at": "2026-10-24T05:07:04.757958+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "print_records_wolgye",
+            "checked_at": "2026-10-24T05:07:04.701984+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "products_wolgye",
+            "checked_at": "2026-10-24T05:07:04.640088+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "print_records_mia",
+            "checked_at": "2026-10-24T05:07:04.582676+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "products_mia",
+            "checked_at": "2026-10-24T05:07:04.412912+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "daeyoung_sales_sources",
+            "checked_at": "2026-10-24T05:04:03.469524+00:00",
+            "category": "http",
+            "http_status": 402
+          },
+          {
+            "source": "namseon_sales_sources",
+            "checked_at": "2026-10-24T05:04:03.425225+00:00",
+            "category": "http",
+            "http_status": 402
+          }
+        ]
+      },
+      "devices": [
+        {
+          "device": "mapo2",
+          "status": "available",
+          "checked_at": "2026-11-13T05:11:27.783698+00:00",
+          "elapsed_seconds": 1.96,
+          "evidence": {
+            "checked_at": "2026-11-13T05:11:27.690831+00:00",
+            "store_id": "mapo2",
+            "services": {
+              "caspi.service": {
+                "ExecMainStatus": "0",
+                "ActiveState": "active"
+              }
+            },
+            "observation": [
+              {
+                "checked_at": "2026-11-13T05:11:09.638+00:00",
+                "collection_id": "47a0c521-b86a-4b21-a24b-46ff876ef461",
+                "age_seconds": 18,
+                "freshness": "recent"
+              }
+            ],
+            "storage": {
+              "available_bytes": 2081427456,
+              "capacity_bytes": 15081910272,
+              "ledger_bytes": 7572877312
+            },
+            "database_mtime": "2026-11-13T05:11:09.652165+00:00",
+            "physical_scale_verified": false
+          }
+        },
+        {
+          "device": "mia2",
+          "status": "available",
+          "checked_at": "2026-11-13T05:11:27.799314+00:00",
+          "elapsed_seconds": 1.975,
+          "evidence": {
+            "checked_at": "2026-11-13T05:11:27.707004+00:00",
+            "store_id": "mia2",
+            "services": {
+              "caspi.service": {
+                "ExecMainStatus": "0",
+                "ActiveState": "active"
+              }
+            },
+            "observation": [
+              {
+                "checked_at": "2026-11-13T05:11:26.303+00:00",
+                "collection_id": "2c91b9a2-ae15-45fc-bbf0-4e0fa42c65ac",
+                "age_seconds": 1,
+                "freshness": "recent"
+              }
+            ],
+            "storage": {
+              "available_bytes": 2154496000,
+              "capacity_bytes": 15081910272,
+              "ledger_bytes": 8062341120
+            },
+            "database_mtime": "2026-11-13T05:11:26.315060+00:00",
+            "physical_scale_verified": false
+          }
+        },
+        {
+          "device": "wolgye2",
+          "status": "available",
+          "checked_at": "2026-11-13T05:11:27.833848+00:00",
+          "elapsed_seconds": 2.009,
+          "evidence": {
+            "checked_at": "2026-11-13T05:11:27.749308+00:00",
+            "store_id": "wolgye2",
+            "services": {
+              "caspi.service": {
+                "ExecMainStatus": "0",
+                "ActiveState": "active"
+              }
+            },
+            "observation": [
+              {
+                "checked_at": "2026-11-13T05:10:34.308+00:00",
+                "collection_id": "19bcb3db-842d-4c4a-9f68-57ed3640e5cb",
+                "age_seconds": 54,
+                "freshness": "recent"
+              }
+            ],
+            "storage": {
+              "available_bytes": 2653212672,
+              "capacity_bytes": 15081910272,
+              "ledger_bytes": 6301196288
+            },
+            "database_mtime": "2026-11-13T05:10:34.325669+00:00",
+            "physical_scale_verified": false
+          }
+        },
+        {
+          "device": "wangsim2",
+          "status": "available",
+          "checked_at": "2026-11-13T05:11:28.376531+00:00",
+          "elapsed_seconds": 2.551,
+          "evidence": {
+            "checked_at": "2026-11-13T05:11:28.289735+00:00",
+            "store_id": "wangsim2",
+            "services": {
+              "caspi.service": {
+                "ExecMainStatus": "0",
+                "ActiveState": "active"
+              }
+            },
+            "observation": [
+              {
+                "checked_at": "2026-11-13T05:11:24.566+00:00",
+                "collection_id": "a35916c1-d3b8-415c-b44a-540102124057",
+                "age_seconds": 4,
+                "freshness": "recent"
+              }
+            ],
+            "storage": {
+              "available_bytes": 1698754560,
+              "capacity_bytes": 15081910272,
+              "ledger_bytes": 7881904128
+            },
+            "database_mtime": "2026-11-13T05:11:24.578955+00:00",
+            "physical_scale_verified": false
+          }
+        },
+        {
+          "device": "mooner2",
+          "status": "unavailable",
+          "reason": "command_failed",
+          "exit_code": 255,
+          "checked_at": "2026-11-13T05:11:31.837562+00:00",
+          "evidence": null
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "target": "central.aggregate",
+      "state": "last_run_failed",
+      "checked_at": "Fri 2026-11-13 14:10:34 KST"
+    },
+    {
+      "target": "central.receipts",
+      "state": "last_run_failed",
+      "checked_at": "Fri 2026-11-13 14:11:08 KST"
+    },
+    {
+      "target": "central.health",
+      "state": "last_run_failed",
+      "checked_at": "Fri 2026-11-13 14:11:03 KST"
+    },
+    {
+      "target": "central.sync",
+      "state": "last_run_failed",
+      "checked_at": "Fri 2026-11-13 14:11:22 KST"
+    },
+    {
+      "target": "mapo2.disk",
+      "state": "warning",
+      "available_bytes": 2081427456
+    },
+    {
+      "target": "wangsim2.disk",
+      "state": "warning",
+      "available_bytes": 1698754560
+    },
+    {
+      "target": "mooner2",
+      "state": "unverified",
+      "reason": "command_failed"
+    }
+  ],
+  "limitations": [
+    "available means evidence retrieval, not all systems healthy",
+    "No phone/Bluetooth or physical scale command verification",
+    "No automatic repair/restart; no business data mutation"
+  ]
+}

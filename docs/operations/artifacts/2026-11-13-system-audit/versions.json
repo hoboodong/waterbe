@@ -1,0 +1,334 @@
+{
+  "operation": "versions.check",
+  "checked_at": "2026-11-13T05:21:08.844954+00:00",
+  "status": "partial",
+  "components": {
+    "thinkpad": {
+      "waterbe-history": {
+        "files": {
+          "/home/sdg/.local/lib/waterbe-history-cloud-backup-20261023/history_worker.py": "84be76009e65006d1bd7cf594b0cea8fd646443c7e63e7e563e5a1c3c023bea8"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/waterbe-history-cloud-backup-20261023": {
+            "sha256": "3e1993432f58daddcaf499653bfe06e4d1a798a9d65ac16f6a3b8d63655a1287",
+            "file_count": 3
+          }
+        },
+        "active_state": "active",
+        "running": true,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "cas-supervisor": {
+        "files": {
+          "/home/sdg/.local/lib/cas-supervisor-20261027-target-recovery-r2/scale-data/tools/v0_task_bootstrap.py": "a69cce2c2bb913b83e274f109cacc5f1eb17a9bfda41999ead71442748fbf0a6"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/cas-supervisor-20261027-target-recovery-r2": {
+            "sha256": "b8517cefd24a50108de54e9b42db30f6477f468698280944aaa06d5b7f36f3fa",
+            "file_count": 90
+          }
+        },
+        "active_state": "active",
+        "running": true,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      },
+      "cas-aggregate-sync": {
+        "files": {
+          "/home/sdg/.local/lib/cas-central-adaptive-20261006/central_aggregate_runner.py": "cc02ccdb2c2939c72cc9926a8fb3cb58ce01eb6c88274338b6a31acbcab09cd6"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/cas-central-adaptive-20261006": {
+            "sha256": "d99cc4176d1b5bda4d60bdc4dc1631d4e1d97032c18ff1fdeba54a833a7b0e4d",
+            "file_count": 4
+          }
+        },
+        "active_state": "inactive",
+        "running": false,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "caspi-remote-read": {
+        "files": {
+          "/home/sdg/.local/lib/cas-central-20261005/caspi_remote_read_worker.py": "49f0a9caea7555dd022c9d09964c3baf52c028fd03e6b698be6f5318edb1d5ac"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/cas-central-20261005": {
+            "sha256": "2ca0151d1d3ee05e360320dc22a4ca8217ea9294348d3f47d496b006604e0004",
+            "file_count": 4
+          }
+        },
+        "active_state": "active",
+        "running": true,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "caspi-receipt-sync": {
+        "files": {
+          "/home/sdg/.local/lib/cas-receipt-bluetooth-claims-20261110/caspi_receipt_sync.py": "ad283c1ac85553538c0c4618382389ffcfcab85d8162ea220dfed6a3e978f3ca"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/cas-receipt-bluetooth-claims-20261110": {
+            "sha256": "dafaed58c18053fb2797c0df2e59d0a147392362794ed1ad28b91c4ce95b2384",
+            "file_count": 1
+          }
+        },
+        "active_state": "activating",
+        "running": true,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      },
+      "cas-telegram-reporter": {
+        "files": {
+          "/home/sdg/.local/lib/waterbe-incident-handoff-20261009/telegram_failure_reporter.py": "a7a368d7929b4f228e95d9d50185b45f13673b1ff02077a7dec4669645fffc4d"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/waterbe-incident-handoff-20261009": {
+            "sha256": "e506708f931f765d6a6749d0416a2476a21a237f08e8e719091662f3b41e661a",
+            "file_count": 1
+          }
+        },
+        "active_state": "inactive",
+        "running": false,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      },
+      "waterbe-central-health": {
+        "files": {
+          "/home/sdg/.local/lib/waterbe-health-resources-20261023/central_health_check.py": "bb6a4cc02b8edf5f9b7209b93837793ba9f193263fc74db8952b2816829fa3fc"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/waterbe-health-resources-20261023": {
+            "sha256": "8f1d35b7f382a2ed5d13e07210604c81c2efbab88eec41573c92eb8481396c00",
+            "file_count": 4
+          }
+        },
+        "active_state": "failed",
+        "running": false,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "waterbe-central-backup": {
+        "files": {
+          "/home/sdg/.local/lib/waterbe-backup-single-20261110-1b5027aaffe54880/central_cloud_backup.py": "1b5027aaffe548809f97960ac6182be36c74e86c84e4188d88fdc75011046079"
+        },
+        "source_trees": {
+          "/home/sdg/.local/lib/waterbe-backup-single-20261110-1b5027aaffe54880": {
+            "sha256": "5b6e0e440343b5d63a001ef0aabcae44016cfbf7d47344d7b3ccf2c0a2d557c8",
+            "file_count": 1
+          }
+        },
+        "active_state": "inactive",
+        "running": false,
+        "coverage": "release_python_trees",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "waterbe-repo-sync": {
+        "files": {
+          "/home/sdg/waterbe/scripts/repo_sync.py": "d820a606ee2d26e8f3da87ef0f4c8c5ed65e588bb174d2551baab3c7f29415ff"
+        },
+        "source_trees": {},
+        "active_state": "failed",
+        "running": false,
+        "coverage": "entry_files_only",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "terminal-bot-waterbe": {
+        "files": {
+          "/home/sdg/bin/terminal-bot": "91f22b34372212cd0fe4708392debc8a42031b165fff3e13a4a2bfc2739c85cf"
+        },
+        "source_trees": {},
+        "active_state": "active",
+        "running": true,
+        "coverage": "entry_files_only",
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      },
+      "sales-namseon": {
+        "files": {
+          "/home/sdg/waterbe/scripts/namseon_supabase_sync.py": "157edc77bf6dca9e8fab12762e0b49e8abf1e020e34df1dc009e8f79f238e0de"
+        },
+        "coverage": "canonical_source_only",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "sales-daeyoung": {
+        "files": {
+          "/home/sdg/waterbe/scripts/daeyoung_supabase_sync.py": "a2318a719ba5fa2201c87c0499fab749eb2daf2831e3be4b55173267ec0f45ff"
+        },
+        "coverage": "canonical_source_only",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      },
+      "waterbe-mcp": {
+        "files": {
+          "/home/sdg/waterbe/scripts/waterbe_mcp.py": "72cff5069e6c43adc32cceb2ed56396d13fb4129c16e756d79311ba8f1b41687"
+        },
+        "coverage": "canonical_source_only",
+        "loaded_memory_verified": false,
+        "version_status": "matching",
+        "functional_health": "not_checked"
+      }
+    },
+    "mapo2": {
+      "caspi": {
+        "release_id": "caspi-20261110-bluetooth-claims-r1",
+        "files": {
+          "caspi.py": "42ae7e64124261d586fb36cab01d97aab11389bf7c4cfa014ad5878a8862bc90",
+          "caspi_bluetooth.py": "ab7f150e6e8848f3ac8d2a632f6d01033a86451edd0c78f007978e0feb4897de",
+          "caspi_plu_writer.py": "bcf33e2ee5c06b872e4a597118f384a7a13d47a45cf026854c26d3cafcc33c0c",
+          "caspi_text.py": "61c2bad010d47e9ac52775b3b9065d567be73c0360275b3d16fc6dc72469a1fc",
+          "scale_text_refresh_sync.py": "56a8f9485cfacffabf5fc5cf11ccb694a294b7a45c3471f5dd7a17f13d90c1ac",
+          "caspi_read_feed.py": "4eecae909f3069de1b03f4e1445440e24e6976f66d2e16fffd357c4faf5956dc",
+          "caspi_priority.py": "6439bc7ba103dd001f302a42e6b24007ec7ab812a6cfd1b2abf1ef27681205e7",
+          "caspi_read_transport.py": "5199eba539c944b53f45174b38e8318c3151739384ca13fad80d7f945ecee246",
+          "pi_plu_executor.py": "e35c56f8883f6d2a87554996b1871682ea76d34a8e4f0b7d6c87faa1de7c2a17",
+          "pi_aggregate_collector.py": "9f429c1107992c8e637d1cdeb7527d57b92e2354acd6a97939332ffd892a7af3"
+        },
+        "storage": {
+          "available_bytes": 2081427456,
+          "capacity_bytes": 15081910272,
+          "ledger_bytes": 7572877312
+        },
+        "runtime_status": "expected_process_after_files",
+        "boot_enabled": true,
+        "store_id": "mapo2",
+        "write_enabled": true,
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      }
+    },
+    "mia2": {
+      "caspi": {
+        "release_id": "caspi-20261110-bluetooth-claims-r1",
+        "files": {
+          "caspi.py": "42ae7e64124261d586fb36cab01d97aab11389bf7c4cfa014ad5878a8862bc90",
+          "caspi_bluetooth.py": "ab7f150e6e8848f3ac8d2a632f6d01033a86451edd0c78f007978e0feb4897de",
+          "caspi_plu_writer.py": "bcf33e2ee5c06b872e4a597118f384a7a13d47a45cf026854c26d3cafcc33c0c",
+          "caspi_text.py": "61c2bad010d47e9ac52775b3b9065d567be73c0360275b3d16fc6dc72469a1fc",
+          "scale_text_refresh_sync.py": "56a8f9485cfacffabf5fc5cf11ccb694a294b7a45c3471f5dd7a17f13d90c1ac",
+          "caspi_read_feed.py": "4eecae909f3069de1b03f4e1445440e24e6976f66d2e16fffd357c4faf5956dc",
+          "caspi_priority.py": "6439bc7ba103dd001f302a42e6b24007ec7ab812a6cfd1b2abf1ef27681205e7",
+          "caspi_read_transport.py": "5199eba539c944b53f45174b38e8318c3151739384ca13fad80d7f945ecee246",
+          "pi_plu_executor.py": "e35c56f8883f6d2a87554996b1871682ea76d34a8e4f0b7d6c87faa1de7c2a17",
+          "pi_aggregate_collector.py": "9f429c1107992c8e637d1cdeb7527d57b92e2354acd6a97939332ffd892a7af3"
+        },
+        "storage": {
+          "available_bytes": 2154528768,
+          "capacity_bytes": 15081910272,
+          "ledger_bytes": 8062341120
+        },
+        "runtime_status": "expected_process_after_files",
+        "boot_enabled": true,
+        "store_id": "mia2",
+        "write_enabled": true,
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      }
+    },
+    "wolgye2": {
+      "caspi": {
+        "release_id": "caspi-retry-failure-20261113-wolgye-r1",
+        "files": {
+          "caspi.py": "42ae7e64124261d586fb36cab01d97aab11389bf7c4cfa014ad5878a8862bc90",
+          "caspi_bluetooth.py": "0b2b25bdc960c76a8c78759dc7c53ade7710a366b6b4c07e7c645847ae53e024",
+          "caspi_plu_writer.py": "bcf33e2ee5c06b872e4a597118f384a7a13d47a45cf026854c26d3cafcc33c0c",
+          "caspi_text.py": "b57e24751a1fe3ca879bcb6443dd965879e472e0f287217d8195bbe24fbf8a15",
+          "scale_text_refresh_sync.py": "56a8f9485cfacffabf5fc5cf11ccb694a294b7a45c3471f5dd7a17f13d90c1ac",
+          "caspi_read_feed.py": "4eecae909f3069de1b03f4e1445440e24e6976f66d2e16fffd357c4faf5956dc",
+          "caspi_priority.py": "6439bc7ba103dd001f302a42e6b24007ec7ab812a6cfd1b2abf1ef27681205e7",
+          "caspi_read_transport.py": "5199eba539c944b53f45174b38e8318c3151739384ca13fad80d7f945ecee246",
+          "pi_plu_executor.py": "e35c56f8883f6d2a87554996b1871682ea76d34a8e4f0b7d6c87faa1de7c2a17",
+          "pi_aggregate_collector.py": "9f429c1107992c8e637d1cdeb7527d57b92e2354acd6a97939332ffd892a7af3"
+        },
+        "storage": {
+          "available_bytes": 2653212672,
+          "capacity_bytes": 15081910272,
+          "ledger_bytes": 6301196288
+        },
+        "runtime_status": "expected_process_after_files",
+        "boot_enabled": true,
+        "store_id": "wolgye2",
+        "write_enabled": true,
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      }
+    },
+    "wangsim2": {
+      "caspi": {
+        "release_id": "caspi-20261110-bluetooth-claims-r1",
+        "files": {
+          "caspi.py": "42ae7e64124261d586fb36cab01d97aab11389bf7c4cfa014ad5878a8862bc90",
+          "caspi_bluetooth.py": "ab7f150e6e8848f3ac8d2a632f6d01033a86451edd0c78f007978e0feb4897de",
+          "caspi_plu_writer.py": "bcf33e2ee5c06b872e4a597118f384a7a13d47a45cf026854c26d3cafcc33c0c",
+          "caspi_text.py": "61c2bad010d47e9ac52775b3b9065d567be73c0360275b3d16fc6dc72469a1fc",
+          "scale_text_refresh_sync.py": "56a8f9485cfacffabf5fc5cf11ccb694a294b7a45c3471f5dd7a17f13d90c1ac",
+          "caspi_read_feed.py": "4eecae909f3069de1b03f4e1445440e24e6976f66d2e16fffd357c4faf5956dc",
+          "caspi_priority.py": "6439bc7ba103dd001f302a42e6b24007ec7ab812a6cfd1b2abf1ef27681205e7",
+          "caspi_read_transport.py": "5199eba539c944b53f45174b38e8318c3151739384ca13fad80d7f945ecee246",
+          "pi_plu_executor.py": "e35c56f8883f6d2a87554996b1871682ea76d34a8e4f0b7d6c87faa1de7c2a17",
+          "pi_aggregate_collector.py": "9f429c1107992c8e637d1cdeb7527d57b92e2354acd6a97939332ffd892a7af3"
+        },
+        "storage": {
+          "available_bytes": 1698787328,
+          "capacity_bytes": 15081910272,
+          "ledger_bytes": 7881904128
+        },
+        "runtime_status": "expected_process_after_files",
+        "boot_enabled": true,
+        "store_id": "wangsim2",
+        "write_enabled": true,
+        "loaded_memory_verified": false,
+        "version_status": "different",
+        "functional_health": "not_checked"
+      }
+    },
+    "mooner2": {
+      "probe": {
+        "reason": "unavailable",
+        "version_status": "unknown",
+        "functional_health": "not_checked"
+      }
+    },
+    "app-release": {
+      "seacode": {
+        "versionCode": 4321,
+        "versionName": "1.0.4",
+        "sourceCommit": "12e6db1931c57f243fdb48ba05ab70182ef4aaaa",
+        "version_status": "different",
+        "coverage": "public_release_pointer_only",
+        "functional_health": "not_checked"
+      }
+    }
+  },
+  "limitations": [
+    "Release Python trees exclude external dependencies and loaded memory.",
+    "Phone installed versions and APK integrity are not checked.",
+    "No automatic deployment, restart or Telegram notification."
+  ]
+}

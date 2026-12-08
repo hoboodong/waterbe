@@ -1,0 +1,108 @@
+# 중앙 전체 변경분 백업
+
+2026-11-23 사용자 요청: 네 매장에 한정하지 않고 문어팀·누계·매출·중앙 기록도
+새 방식으로 전환한다. 실제 운영 적용 여부는 [작업 기록](../operations/2026-11-23-all-data-backup.md)을 확인한다.
+이 지침의 존재나 소스 작성만으로 전환 완료를 판단하지 않는다.
+
+2026-11-23 실제 전체 백업·Drive 독립 복원·운영 전환 완료.
+중앙 03:30, 네 매장 05:30 KST이며 새 설정의 첫 예약 실행은 11월 24일 예정이다.
+운영 상태는 `~/.local/bin/waterbe-backup-status`로 확인한다.
+실행 설정·성공 증거·최신 자료 시각·독립 복원·예약 실행 여부를 구분한다.
+
+## 범위와 원본
+
+담당 소스는 `scripts/logical_backup/`, 실행 호스트는 ThinkPad이다.
+기존 중앙 백업의 DB 11개와 추가로 확인된 MCP 작업 DB 1개가 대상이다.
+
+| 데이터 | ThinkPad 원본 (홈 기준) |
+| --- | --- |
+| 중앙 이력 | `.local/state/waterbe-history/operations.db` |
+| 전체 매장 누계 | `.local/state/cas-central/aggregate-central.sqlite3` |
+| 저울 영수증·게시 상태·요청 결과·Bluetooth claim | `.local/state/cas-central/receipt-state.sqlite3` |
+| 왕십리·마포·미아·월계·문어팀 저울 조회 보관 | `.local/state/cas-central/read-archive-{store}.sqlite3` 5개 |
+| 상품 쓰기 중복 방지 | `.local/state/cas-supervisor/operations/caspi-remote-dispatch.sqlite3` |
+| 문구 쓰기 중복 방지 | `.local/state/cas-supervisor/operations/caspi-text-dispatch.sqlite3` |
+| 남선 매출 | `waterbe/instances/sales/namseon/namseon_sales.db` |
+| MCP 요청·실행 결과 | `.local/state/waterbe-mcp/actions.db` |
+
+기존 복구 묶음의 설정·설치 코드·작업 증거·스냅샷 파일도 변경된 파일만 저장한다.
+대영 매출의 기존 Drive 원본/클라우드 자료는 해당 저장소에 그대로 유지한다.
+이 목록은 Supabase 전체 DB·Auth·Storage를 새로 복제한다는 의미가 아니다.
+원본 수집이 지연돼 있다면 백업 성공이 현장 저울의 최신 수신을 증명하지 않는다.
+
+기존 네 매장 현장 직접 수집 백업은 [별도 지침](FOUR_STORE_BACKUP_GUIDE.md)을 따른다.
+공유 `backup.lock`으로 두 백업을 겹쳐 실행하지 않는다.
+
+## 새 저장 계약
+
+- 이미 검증된 Drive 기준본을 재사용한다. 새 기준본을 매일 만들지 않는다.
+- 각 DB를 읽기 전용 SQLite backup API로 일관된 임시 스냅샷으로 만든다.
+  WAL에서만 읽기 트랜잭션을 고정한다. rollback journal에서는 긴 읽기 잠금을 유지하지 않는다.
+- 직전 검증된 작업용 DB와 비교해 행의 추가·수정·삭제만 압축 journal에 저장한다.
+  한글·NUL 문자·정수·실수·BLOB·rowid·sqlite_sequence·DDL을 보존한다.
+- 복원은 기준본에 journal을 순서대로 적용한다. 삭제는 복원본에만 적용하는 사건이며
+  운영 원본이나 기존 Drive 백업을 삭제하는 명령이 아니다.
+- 기준본/파일/전송 객체의 SHA-256, journal 연결, 최종 논리 내용 SHA-256과
+  SQLite `integrity_check`·외래키 검사를 확인한다.
+  행 기반 복원은 DB 내부 페이지 배치가 달라질 수 있어 DB 파일 바이트 동일성을 주장하지 않는다.
+- 로컬 별도 파일 재생과 실제 Drive 재다운로드 검증을 통과한 뒤에만 개별 checkpoint를 전진시킨다.
+  대상 12개와 복구 파일이 모두 준비돼야 전체 `latest.json`을 원자적으로 게시한다.
+- 기존 기준본과 정상 manifest는 보존한다. 삭제·휴지통·공유 권한 변경 API는 호출하지 않는다.
+- DDL 변경·지원하지 않는 테이블·대상 DB 누락은 정상으로 덮지 않고 명시적으로 실패한다.
+  새 DB/스키마는 별도 기준본 검토가 필요하다.
+
+## 실행과 복원
+
+실제 불변 릴리스 경로는 `systemctl --user cat waterbe-central-backup.service`에서 확인한다.
+운영 적용 후 자동 03:30 예약과 `waterbe-central backup`은 같은 service를 호출한다.
+최초 검증은 별도 transient unit에서 실행하며 기존 운영 서비스를 중단하지 않는다.
+
+```sh
+python3 -B <설치 릴리스>/runner.py run \
+  --root /home/sdg/.local/state/waterbe-independent/all-logical-backup-v1
+
+python3 -B <설치 릴리스>/runner.py restore \
+  --root /home/sdg/.local/state/waterbe-independent/all-logical-backup-v1 \
+  --proof <검증된 latest.json> --output <존재하지 않는 새 복원 디렉터리>
+```
+
+복원은 운영 DB에 덮어쓰지 않는다. Drive 객체만 내려받아 구성하고 별도
+`verification.json`에 각 DB 논리 해시·테이블별 행수를 남긴다. 복구 파일은 `recovery/`에
+경로 이탈·링크를 거절하고 복원한다. 복원한 서비스 자동 시작이나 인증 복원은 하지 않는다.
+
+## 용량과 자원
+
+- 로컬에는 비교용 최신 DB 한 벌과 한 DB씩 처리하는 임시 공간을 사용한다.
+  날짜별 전체 사본을 누적하지 않는다. DB 전체 복사를 전혀 하지 않는 방식은 아니다.
+- 임시 스냅샷/검증본은 해당 DB 검증 후, 다운로드 캐시는 전체 게시 후 자체 경로 안에서만 정리한다.
+  원본 DB·다른 작업의 검증본·기존 백업 파일은 정리 대상이 아니다.
+- 가용 메모리 최소 1GiB, 디스크 최소 12GiB 및 대상 DB 3배+8GiB의 여유를 확인한다.
+  업로드 전 실제 Drive 여유에 신규 객체와 512MiB 안전 여유가 있는지 확인한다.
+- 테스트/운영 unit에 메모리 상한 512MiB, swap 0, 낮은 CPU/I/O 우선순위를 적용한다.
+  자원 부족이면 백업만 실패한다. 앱·저울·매출 서비스를 종료하거나 메모리를 강제로 비우지 않는다.
+- SQLite backup은 4096페이지 단위로 진행한다. 복사 900초 제한에서 백업만 중단한다.
+  기존 64페이지마다 디스크 검사하던 비용과 반복 복사 여부를 실제 시험으로 대조했다.
+
+## 실패와 재개
+
+- `stage/plan.json`은 업로드 전 고정한 변경분/부모 해시다. 완성 plan은 재사용하며
+  업로드 응답 유실은 같은 이름의 Drive 파일을 조회·검증한다. 애매하면 새 파일을 만들지 않는다.
+- `promotion.json`으로 로컬 DB와 checkpoint 교체 사이 중단을 복구한다.
+- 이번 전체 회차가 실패해도 직전 전체 `latest.json`과 성공한 개별 DB checkpoint를 보존한다.
+  새 시도는 이전 검증 지점부터 계산한다. 다른 자료의 성공을 전체 성공으로 바꾸지 않는다.
+- 실행 결과는 `status.json`, 백업 사건은 `history.jsonl`, 성공 증거는 `latest.json`과
+  Drive manifest/객체 ID로 연결한다. 동일 실행에 operation_id를 사용한다.
+- 상태 점검은 현장 원본이나 Drive를 새로 다운로드하지 않는다. 확인 시각과 각 DB 수집 시각을 구분한다.
+  타이머 활성화·수동 시험 성공·예약 실행 성공·독립 복원 검증은 각각 별도 항목이다.
+- 기존 중앙 health reader용 `waterbe-central/cloud-backup/latest.json`에는 같은
+  manifest ID/해시와 실제 DB 개수 12를 게시한다. 구 reader 날짜 형식만 호환한다.
+  기존 history worker의 개수 6개 고정 판독은 별도 구식 경로이며 새 상태 명령을 기준으로 확인한다.
+- 과거 성공 proof만으로 새 실행 실패를 숨기지 않는다. service 실패/실행 중 상태도 함께 판정한다.
+
+## 적용과 롤백
+
+운영 전환은 실제 대상 전체 백업과 Drive 독립 복원을 통과한 후 수행한다.
+기존 서비스/drop-in/명령 실행기와 proof를 검증 디렉터리에 보존한다.
+새 불변 릴리스와 해당 백업의 ExecStart만 바꾼다. 다른 운영 워커의 재시작은 하지 않는다.
+원복할 때도 기존 정상 Drive 파일을 먼저 확인하며, 공간 검사 없이 전체 업로드 구버전을 실행하지 않는다.
+검증본이나 pending 상태를 지워 성공으로 만드는 방식은 금지한다.

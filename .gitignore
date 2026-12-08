@@ -3,3 +3,39 @@
 *.db-wal
 __pycache__/
 tmp/
+
+# Credentials (keep reviewed, value-free examples versioned).
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+token.json
+
+# Live databases, caches and build products; source migrations stay versioned.
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+/build/
+/dist/
+
+# Local chat originals and temporary recovery copies, not authored docs/assets.
+/.codex-attachments/
+/.codex-remote-attachments/
+/conversation-archive/
+/.tmp-*/

@@ -1,0 +1,721 @@
+{
+  "database": {
+    "ingredient": {
+      "id": "i_wangsimni_bulmatbokeum_na",
+      "origin": null,
+      "ref_id": null,
+      "source": "store",
+      "supplier": null,
+      "allergens": [
+        "대두",
+        "밀",
+        "쇠고기",
+        "우유",
+        "새우",
+        "게",
+        "오징어",
+        "조개류(바지락)",
+        "조개류(굴)",
+        "조개류(홍합)"
+      ],
+      "created_at": "2026-09-02T01:42:31.836+00:00",
+      "deleted_at": null,
+      "updated_at": "2026-12-06T14:13:56.263721+00:00",
+      "composition": "물엿,고추장[물엿,소맥분(밀:미국산,호주산),혼합조미료[고춧가루(중국산)],밀쌀,정제소금],정제수,설탕,간마늘(중국산),혼합간장[아미노산원액(탈지대두:인도산),천일염(호주산)],복합조미식품1,고춧가루(베트남산50%,중국산50%),L-글루탐산나트륨(향미증진제),양파,소스1,변성전분,곡류가공품,복합조미식품2,액향,식품첨가물(목초액),소스2,파프리카추출색소,볶음통깨,과채음료,향신료조제품,파라옥시안식향산에틸(보존료),카라멜색소",
+      "ingredient_name": "불맛볶음소스",
+      "order_spec_unit": null,
+      "scale_text_override": "불맛볶음소스:고추장,{소맥분(밀:미국산,호주산)},혼합조미료{고춧가루(중국산)},간마늘(중국산)",
+      "composition_variants": [
+        "물엿,고추장[물엿,소맥분(밀:미국산,호주산),혼합조미료[고춧가루(중국산)],밀쌀,정제소금],정제수,설탕,간마늘(중국산),혼합간장[아미노산원액(탈지대두:인도산),천일염(호주산)],복합조미식품1,고춧가루(베트남산50%,중국산50%),L-글루탐산나트륨(향미증진제),양파,소스1,변성전분,곡류가공품,복합조미식품2,액향,식품첨가물(목초액),소스2,파프리카추출색소,볶음통깨,과채음료,향신료조제품,파라옥시안식향산에틸(보존료),카라멜색소"
+      ]
+    },
+    "product": {
+      "id": "p_wang_altang_002",
+      "name": "알탕",
+      "tags": "[\"탕\",\"밀키트\"]",
+      "notes": "별도표기 : 해물탕 소스 증정",
+      "allergens": "밀,우유,새우,게,오징어,조개류(굴),조개류(홍합),쇠고기",
+      "is_active": true,
+      "mart_code": "235930",
+      "created_at": "2026-10-07T14:21:36.353572+00:00",
+      "deleted_at": null,
+      "updated_at": "2026-12-06T14:13:56.263721+00:00",
+      "is_operating": true,
+      "retail_price": 15800,
+      "content_weight": "450",
+      "waterbe_product_id": null
+    },
+    "lines": [
+      {
+        "id": "pi_p_wang_altang_002_001",
+        "unit": null,
+        "ratio": 20,
+        "origin": "러시아산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 0,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 0,
+        "ingredient_name": "명란",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_myeongran_ru",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_002",
+        "unit": null,
+        "ratio": 19,
+        "origin": "아이슬란드산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 1,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 1,
+        "ingredient_name": "대구곤이",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_daegugoni_aiseulrandeu",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_008",
+        "unit": null,
+        "ratio": 15,
+        "origin": "중국산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 2,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": "오징어99.761%,피로인산나트륨",
+        "usage_amount": null,
+        "display_order": 2,
+        "ingredient_name": "솔방울모양오징어",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_ojing_cn",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_003",
+        "unit": null,
+        "ratio": 12,
+        "origin": "중국산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 3,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 3,
+        "ingredient_name": "콩나물",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_kongnamul_na",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_009",
+        "unit": null,
+        "ratio": 11,
+        "origin": "중국산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 4,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 4,
+        "ingredient_name": "백생합",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_baeksaenghap_cn",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_004",
+        "unit": null,
+        "ratio": 10,
+        "origin": "국내산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 5,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 5,
+        "ingredient_name": "홍합",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_hong_kr",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_005",
+        "unit": null,
+        "ratio": 7,
+        "origin": "국내산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 6,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 6,
+        "ingredient_name": "무",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_mu_kr",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_006",
+        "unit": null,
+        "ratio": 5,
+        "origin": "국내산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 7,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 7,
+        "ingredient_name": "대파",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_daepa_kr",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_007",
+        "unit": null,
+        "ratio": 1,
+        "origin": "국내산",
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 8,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 8,
+        "ingredient_name": "고추",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_gochu_kr",
+        "ingredient_source": "store",
+        "is_separate_label": false,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      },
+      {
+        "id": "pi_p_wang_altang_002_010",
+        "unit": null,
+        "ratio": null,
+        "origin": null,
+        "created_at": "2026-12-06T12:10:28.578589+00:00",
+        "product_id": "p_wang_altang_002",
+        "sort_order": 9,
+        "updated_at": "2026-12-06T12:10:27.781+00:00",
+        "composition": null,
+        "usage_amount": null,
+        "display_order": 9,
+        "ingredient_name": "해물탕 소스",
+        "is_ratio_locked": false,
+        "ingredient_ref_id": "i_wangsimni_haemultangso_na",
+        "ingredient_source": "store",
+        "is_separate_label": true,
+        "is_composition_below": false,
+        "composition_below_decoration": 0
+      }
+    ]
+  },
+  "reads": [
+    {
+      "plu": 6,
+      "operation_id": "9d2ea120-1206-4c33-9555-000000000006",
+      "completed_at": "2026-12-06T14:15:28.167Z",
+      "bcc_valid": true,
+      "receipt_hash": "eda650c7a295c5d0e5050242d579db2a0139f0c189718017fb9e5825c0c60d8e",
+      "fields": [
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "02",
+          "value": 6
+        },
+        {
+          "field": "04",
+          "value": 2
+        },
+        {
+          "field": "0A",
+          "value": "순살 아귀찜"
+        },
+        {
+          "field": "1E",
+          "value": "아귀순살:중국산"
+        },
+        {
+          "field": "1F",
+          "value": "명란:러시아산"
+        },
+        {
+          "field": "5C",
+          "value": "명태곤이:러시아산"
+        },
+        {
+          "field": "5D",
+          "value": ""
+        },
+        {
+          "field": "37",
+          "value": 0
+        },
+        {
+          "field": "64",
+          "value": 0
+        },
+        {
+          "field": "03",
+          "value": "\r"
+        },
+        {
+          "field": "0B",
+          "value": 6402
+        },
+        {
+          "field": "0E",
+          "value": 1
+        },
+        {
+          "field": "0F",
+          "value": 2
+        },
+        {
+          "field": "1A",
+          "value": 0
+        },
+        {
+          "field": "06",
+          "value": 19800
+        },
+        {
+          "field": "0D",
+          "value": 20
+        },
+        {
+          "field": "12",
+          "value": 0
+        },
+        {
+          "field": "4F",
+          "value": 1
+        },
+        {
+          "field": "13",
+          "value": 0
+        },
+        {
+          "field": "4C",
+          "value": 0
+        },
+        {
+          "field": "10",
+          "value": 1
+        },
+        {
+          "field": "4D",
+          "value": 1
+        },
+        {
+          "field": "11",
+          "value": 0
+        },
+        {
+          "field": "19",
+          "value": 2
+        },
+        {
+          "field": "5A",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "plu": 33,
+      "operation_id": "9d2ea120-1206-4c33-9555-000000000033",
+      "completed_at": "2026-12-06T14:15:38.277Z",
+      "bcc_valid": true,
+      "receipt_hash": "3b2ea244373c733a1d59c4f4881f66954c371afae260736579b7dbd7af084976",
+      "fields": [
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "02",
+          "value": 33
+        },
+        {
+          "field": "04",
+          "value": 2
+        },
+        {
+          "field": "0A",
+          "value": "알탕"
+        },
+        {
+          "field": "1E",
+          "value": "명란:러시아산"
+        },
+        {
+          "field": "1F",
+          "value": "명태곤이:러시아산"
+        },
+        {
+          "field": "5C",
+          "value": "솔방울모양오징어:중국산"
+        },
+        {
+          "field": "5D",
+          "value": "별도표기 : 해물탕 소스 증정"
+        },
+        {
+          "field": "37",
+          "value": 0
+        },
+        {
+          "field": "64",
+          "value": 0
+        },
+        {
+          "field": "03",
+          "value": "\u0017"
+        },
+        {
+          "field": "0B",
+          "value": 5930
+        },
+        {
+          "field": "0E",
+          "value": 1
+        },
+        {
+          "field": "0F",
+          "value": 0
+        },
+        {
+          "field": "1A",
+          "value": 0
+        },
+        {
+          "field": "06",
+          "value": 15800
+        },
+        {
+          "field": "0D",
+          "value": 0
+        },
+        {
+          "field": "12",
+          "value": 0
+        },
+        {
+          "field": "4F",
+          "value": 1
+        },
+        {
+          "field": "13",
+          "value": 0
+        },
+        {
+          "field": "4C",
+          "value": 0
+        },
+        {
+          "field": "10",
+          "value": 1
+        },
+        {
+          "field": "4D",
+          "value": 1
+        },
+        {
+          "field": "11",
+          "value": 0
+        },
+        {
+          "field": "19",
+          "value": 2
+        },
+        {
+          "field": "5A",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "plu": 41,
+      "operation_id": "9d2ea120-1206-4c33-9555-000000000041",
+      "completed_at": "2026-12-06T14:15:28.326Z",
+      "bcc_valid": true,
+      "receipt_hash": "f630be1962b05772d0f1c2125e6bb4659aaa73522be2533838f1a41f80c76c18",
+      "fields": [
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "02",
+          "value": 41
+        },
+        {
+          "field": "04",
+          "value": 1
+        },
+        {
+          "field": "0A",
+          "value": "낙지볶음 소스팩"
+        },
+        {
+          "field": "1E",
+          "value": "낙지:베트남산"
+        },
+        {
+          "field": "1F",
+          "value": "불맛볶음소스:고추장,{소맥분(밀:미국산,호주산)},"
+        },
+        {
+          "field": "5C",
+          "value": "혼합조미료{고춧가루(중국산)},간마늘(중국산)"
+        },
+        {
+          "field": "5D",
+          "value": ""
+        },
+        {
+          "field": "37",
+          "value": 0
+        },
+        {
+          "field": "64",
+          "value": 0
+        },
+        {
+          "field": "03",
+          "value": "\r"
+        },
+        {
+          "field": "0B",
+          "value": 1267
+        },
+        {
+          "field": "0E",
+          "value": 1
+        },
+        {
+          "field": "0F",
+          "value": 5
+        },
+        {
+          "field": "1A",
+          "value": 0
+        },
+        {
+          "field": "06",
+          "value": 3780
+        },
+        {
+          "field": "0D",
+          "value": 120
+        },
+        {
+          "field": "12",
+          "value": 0
+        },
+        {
+          "field": "4F",
+          "value": 1
+        },
+        {
+          "field": "13",
+          "value": 1
+        },
+        {
+          "field": "4C",
+          "value": 0
+        },
+        {
+          "field": "10",
+          "value": 1
+        },
+        {
+          "field": "4D",
+          "value": 1
+        },
+        {
+          "field": "11",
+          "value": 0
+        },
+        {
+          "field": "19",
+          "value": 2
+        },
+        {
+          "field": "5A",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "plu": 50,
+      "operation_id": "9d2ea120-1206-4c33-9555-000000000050",
+      "completed_at": "2026-12-06T14:15:28.483Z",
+      "bcc_valid": true,
+      "receipt_hash": "ddec89da0e2f3de18799202990c220792c36ae1c90aee5ea53a2b46f5577b644",
+      "fields": [
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "01",
+          "value": 1
+        },
+        {
+          "field": "02",
+          "value": 50
+        },
+        {
+          "field": "04",
+          "value": 1
+        },
+        {
+          "field": "0A",
+          "value": "주꾸미볶음 소스팩"
+        },
+        {
+          "field": "1E",
+          "value": "주꾸미:베트남산"
+        },
+        {
+          "field": "1F",
+          "value": "불맛볶음소스:고추장,{소맥분(밀:미국산,호주산)},"
+        },
+        {
+          "field": "5C",
+          "value": "혼합조미료{고춧가루(중국산)},간마늘(중국산)"
+        },
+        {
+          "field": "5D",
+          "value": ""
+        },
+        {
+          "field": "37",
+          "value": 0
+        },
+        {
+          "field": "64",
+          "value": 0
+        },
+        {
+          "field": "03",
+          "value": "\u0017"
+        },
+        {
+          "field": "0B",
+          "value": 4464
+        },
+        {
+          "field": "0E",
+          "value": 1
+        },
+        {
+          "field": "0F",
+          "value": 0
+        },
+        {
+          "field": "1A",
+          "value": 0
+        },
+        {
+          "field": "06",
+          "value": 3780
+        },
+        {
+          "field": "0D",
+          "value": 120
+        },
+        {
+          "field": "12",
+          "value": 0
+        },
+        {
+          "field": "4F",
+          "value": 1
+        },
+        {
+          "field": "13",
+          "value": 1
+        },
+        {
+          "field": "4C",
+          "value": 0
+        },
+        {
+          "field": "10",
+          "value": 1
+        },
+        {
+          "field": "4D",
+          "value": 1
+        },
+        {
+          "field": "11",
+          "value": 0
+        },
+        {
+          "field": "19",
+          "value": 2
+        },
+        {
+          "field": "5A",
+          "value": 0
+        }
+      ]
+    }
+  ]
+}
