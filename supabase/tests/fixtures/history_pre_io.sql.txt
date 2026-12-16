@@ -1,0 +1,111 @@
+-- In-memory test only. Frozen function definitions from 20261215183346, 20261215185941 and 20261215190508.
+-- Use with the stub net.http_post in history_tail_probe.mjs. Never apply to a live DB.
+create function waterbe_ops.history_tick() returns void language plpgsql security definer set search_path='' as $$
+declare ctl waterbe_ops.control; r record; ts timestamptz:=clock_timestamp(); report jsonb; problem text:='ok';
+begin
+ select * into ctl from waterbe_ops.control where id for update;
+ update waterbe_ops.coverage c set checked_at=ts, status=case when issues=0 and exists(
+ select from pg_trigger t where t.tgrelid=to_regclass('public.'||quote_ident(c.name)) and t.tgname='waterbe_history_observer'
+ and t.tgenabled in ('O','A') and t.tgfoid='waterbe_ops.capture()'::regprocedure) then 'available' else 'unavailable' end
+ where kind='table';
+ update waterbe_ops.coverage set success_at=ts where kind='table' and status='available';
+ update waterbe_ops.control set last_check=ts;
+ if not ctl.live then return;end if;
+ for r in select * from waterbe_ops.outbox where published_at is null and not fault order by id limit 1000 for update skip locked loop
+  begin
+  perform public.append_waterbe_history(r.event);
+  update waterbe_ops.outbox set published_at=ts where id=r.id;
+  exception when others then update waterbe_ops.outbox set fault=true where id=r.id;end;
+ end loop;
+ select jsonb_build_object('coverage',jsonb_agg(jsonb_build_object('source',name,'status',case when success_at<now()-interval '26 hours' then 'unavailable' else status end,
+ 'checked_at',checked_at,'success_at',success_at) order by name),
+ 'pending',(select count(*) from waterbe_ops.outbox where published_at is null and not fault),
+ 'quarantined',(select count(*) from waterbe_ops.outbox where fault)+sum(issues),
+ 'backup','unavailable','polling',jsonb_build_object('policy','supabase-triggers-v1','queried',count(*))) into report
+ from waterbe_ops.coverage where kind in ('table','github');
+ perform public.set_waterbe_history_status(report);
+end $$;
+revoke execute on function waterbe_ops.history_tick() from public,anon,authenticated,service_role;
+
+create function waterbe_ops.copy_status() returns text language sql stable set search_path='' as $$
+ with meta as (select *,
+  coalesce((select max(last_seq) from waterbe_ops.packs where stream='baseline' and state='done'),0) cold,
+  coalesce((select max(last_seq) from waterbe_ops.packs where stream='history' and state='done'),first_seq) hot
+  from waterbe_ops.control)
+ select case when not backup_enabled or backup_checked is null or backup_checked<now()-interval '5 minutes' then 'unavailable'
+ when exists(select from waterbe_ops.packs p where p.state in ('unclaimed','expired','failed') and p.queued_at<now()-interval '30 minutes'
+   and not exists(select from waterbe_ops.packs b where b.stream=p.stream and b.state='done' and b.queued_at>p.queued_at)) then 'unavailable'
+ when cold<first_seq or exists(select from public.waterbe_operation_history where sequence>hot and received_at<now()-interval '70 minutes')
+   or exists(select from public.namseon_sales_sources s where not exists(select from waterbe_ops.sales_checkpoint c where c.src='namseon' and c.file_id=s.file_id and c.version=s.imported_at))
+   or exists(select from public.daeyoung_sales_sources s where not exists(select from waterbe_ops.sales_checkpoint c where c.src='daeyoung' and c.file_id=s.file_id and c.version=s.imported_at)) then 'copying'
+ else 'verified' end from meta
+$$;
+revoke execute on function waterbe_ops.copy_status() from public,anon,authenticated,service_role;
+do $$declare def text:=pg_get_functiondef('waterbe_ops.history_tick()'::regprocedure);
+begin
+ if strpos(def,'''backup'',''unavailable''')=0 then raise exception 'history_revision';end if;
+ execute replace(def,'''backup'',''unavailable''','''backup'',waterbe_ops.copy_status()');
+end $$;
+alter table waterbe_ops.control add column sales_since timestamptz default now(),add column monitored_at timestamptz;
+create function waterbe_ops.health() returns void language plpgsql security definer set search_path='' as $$
+declare ctl waterbe_ops.control; fault text:='ok'; delivery uuid; latest text; report jsonb;
+begin
+ select * into ctl from waterbe_ops.control where id for update;
+ if not ctl.live then return; end if;
+ select state into latest from waterbe_ops.runs where state in ('complete','review','failed') and finished_at>ctl.sales_since order by finished_at desc limit 1;
+ if ctl.last_check is null or ctl.last_check<now()-interval '4 minutes' or
+  exists(select from waterbe_ops.coverage where kind='table' and status<>'available') or
+  exists(select from waterbe_ops.outbox o where o.fault or (published_at is null and created_at<now()-interval '5 minutes')) then fault:='history';
+ elsif exists(select from waterbe_ops.coverage where kind='github' and (success_at is null or success_at<now()-interval '20 hours')) then fault:='release';
+ elsif waterbe_ops.copy_status()='unavailable' or
+ (ctl.started_at<now()-interval '12 hours' and waterbe_ops.copy_status()='copying'
+   and not exists(select from waterbe_ops.packs where state='done' and done_at>now()-interval '70 minutes')) then fault:='backup';
+ elsif (ctl.sales_since<now()-interval '20 hours' and not exists(select from waterbe_ops.runs where state in ('complete','review') and finished_at>now()-interval '20 hours'))
+ or latest in ('failed','review') then fault:='sales';
+ end if;
+ if fault<>ctl.alarm then
+   report:=jsonb_build_array(jsonb_build_object('store_id','central','alarm',fault));
+   delivery:=caspi_link.kick('alert',report);
+   perform public.append_waterbe_history(jsonb_build_object('source','waterbe','event_id','health:'||delivery::text,
+    'kind',case when fault='ok' then 'recovery' else 'incident' end,'result','observed','feature','history.health',
+    'target','supabase','operation_id',delivery,'observed_at',now(),
+    'changes',jsonb_build_array(jsonb_build_object('field','status','before',ctl.alarm,'after',fault))));
+ end if;
+ update waterbe_ops.control set monitored_at=now(),alarm=fault;
+end $$;
+revoke execute on function waterbe_ops.health() from public,anon,authenticated,service_role;
+
+create or replace function waterbe_ops.pack_start() returns void language plpgsql security definer set search_path='' as $$
+declare ctl waterbe_ops.control; st text; latest waterbe_ops.packs; start_at bigint; needed boolean; j waterbe_ops.packs; q bigint;
+begin
+ if not pg_try_advisory_xact_lock(hashtextextended('waterbe-backup',0)) then return;end if;
+ select * into ctl from waterbe_ops.control where id;
+ if not ctl.backup_enabled then return;end if;
+ -- A rejected claim has no execution or upload. Retire its one-time ticket.
+ update waterbe_ops.packs p set state='unclaimed',token=null,ticket=null
+ where p.state in ('queued','running','expired') and p.queued_at>now()-interval '1 hour'
+ and exists(select from net._http_response n where n.id=p.request_id and n.status_code=403);
+ update waterbe_ops.packs set state='expired',ticket=null,token=null where state in ('queued','running') and queued_at<now()-interval '4 minutes';
+ for st in select x.k from unnest(array['history','baseline','namseon','daeyoung']) as x(k)
+   order by (select max(done_at) from waterbe_ops.packs where stream=x.k and state='done') nulls first loop
+  if exists(select from waterbe_ops.packs where stream=st and (state in ('queued','running') or
+   (state in ('expired','failed') and queued_at>now()-interval '12 minutes'))) then continue; end if;
+  if (select count(*) from waterbe_ops.packs where stream=st and state='unclaimed' and queued_at>now()-interval '10 minutes')>=4 then continue;end if;
+  if (select count(*) from waterbe_ops.packs where state in ('queued','running'))>=2 then exit;end if;
+  select * into latest from waterbe_ops.packs where stream=st and state='done' order by id desc limit 1;
+  start_at:=coalesce(latest.last_seq,case when st='history' then ctl.first_seq else 0 end);
+  if st='history' then
+    needed:=(latest.done_at is null or latest.done_at<now()-interval '1 hour' or
+      (select max(sequence) from public.waterbe_operation_history)>start_at+1800)
+      and exists(select from public.waterbe_operation_history where sequence>start_at and received_at<now()-interval '3 minutes');
+  elsif st='baseline' then needed:=start_at<ctl.first_seq;
+  elsif st='namseon' then needed:=exists(select from public.namseon_sales_sources s where not exists(select from waterbe_ops.sales_checkpoint m where m.src=st and m.file_id=s.file_id and m.version=s.imported_at));
+  else needed:=exists(select from public.daeyoung_sales_sources s where not exists(select from waterbe_ops.sales_checkpoint m where m.src=st and m.file_id=s.file_id and m.version=s.imported_at));end if;
+  if not needed then continue;end if;
+  insert into waterbe_ops.packs(stream,parent,start_seq) values(st,latest.digest,start_at) returning * into j;
+  select net.http_post(url:='https://uvlmxspvgaagqaisdvhj.supabase.co/functions/v1/waterbe-ops-backup',
+    headers:='{"Content-Type":"application/json"}',body:=jsonb_build_object('ticket',j.ticket),timeout_milliseconds:=105000) into q;
+  update waterbe_ops.packs set request_id=q where id=j.id;
+ end loop;
+ update waterbe_ops.control set backup_checked=now();
+end $$;
