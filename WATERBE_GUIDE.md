@@ -27,6 +27,7 @@
 | 매장·행사팀·장비 추가 | [매장](docs/guides/STORE_PRODUCTS_GUIDE.md), [행사팀 추가](docs/plans/MOONER_ONBOARDING.md) | 상품·직원·매출 귀속·저울·백업; 일반 신규 매장 절차는 별도 확인 |
 | 앱·판·라벨 편집·배포 | [프로그램 역할](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md) | 담당 프로젝트의 시작 문서·현재 코드·검증·배포 절차 |
 | 장애·누락·버전·백업 확인 | [통합 점검](docs/guides/SYSTEM_CHECK_GUIDE.md), [이력](docs/guides/OPERATION_HISTORY_GUIDE.md) | 원본·확인 시각·실제 적용 증거 |
+| 다츠가 수파와 매장 상태를 외부에서 점검하고 사장님께 직접 보고 | [다츠 외부 점검 지침](docs/guides/DOT_MONITORING_GUIDE.md) | 다츠 대화로만 보고 · 텔레그램 발신 금지 |
 | 용기 제작·공급처 문의 등 새 사업 업무 | [지침 유무 판단](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#지침-유무와-판단-기준) | 합의된 조건·근거·견적; 개별 절차 미정, 대외 발신은 요청 범위 확인 |
 
 기능은 [기존 API 카탈로그](config/api_catalog.json)와 [MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md)에서 찾는다.
