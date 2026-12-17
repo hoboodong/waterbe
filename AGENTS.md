@@ -4,6 +4,12 @@ Waterbe 업무를 시작할 때 [WATERBE_GUIDE.md](WATERBE_GUIDE.md)에서 해�
 
 새 세션 시작·기존 세션 재개 시 먼저 [세션 시작 최신 커밋 확인](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#세션-시작-최신-커밋-확인)을 실행한다. 확인 실패를 최신 상태로 간주하지 않는다.
 
+Codex Cloud의 `/workspace`에서 워터비 개발을 시작하거나 재개할 때는
+[클라우드 개발 환경 복원](docs/guides/CLOUD_DEVELOPMENT_GUIDE.md)에 따라
+저장소 루트에서 `bash scripts/cloud/setup.sh --check`를 실행한다.
+준비된 도구는 재사용하고, 누락된 도구는 지침의 동의·접근 범위 안에서 복원한다.
+다옴·씽크패드와 운영 워커에는 이 절차를 적용하지 않는다.
+
 ## 업무 입구
 
 업무별 연결은 [WATERBE_GUIDE.md](WATERBE_GUIDE.md) 한 곳에서 관리한다.

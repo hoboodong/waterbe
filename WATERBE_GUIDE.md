@@ -41,6 +41,7 @@
 | 업무 | 지침 |
 | --- | --- |
 | CASPi·중앙 프로그램 버전·실행 파일 대조 | [프로그램 버전 관리](docs/guides/PROGRAM_VERSION_GUIDE.md) |
+| Codex Cloud 새 채팅·개발 도구 복원·시코드 디버그 APK 검사 | [클라우드 개발 환경](docs/guides/CLOUD_DEVELOPMENT_GUIDE.md) |
 | AI 공통 지침·기능 발견·MCP 연결 | [워터비 MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md) |
 | 상시 워커와 요청형 작업의 실행 장소 | [운영 실행 기준](docs/guides/OPERATING_EXECUTION_GUIDE.md) |
 | 현재 채팅에서 수파·중앙·CASPi 전체 점검 | [통합 시스템 점검](docs/guides/SYSTEM_CHECK_GUIDE.md) |
