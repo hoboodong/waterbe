@@ -2,6 +2,33 @@
 
 다츠(Dot), 워터비의 운영 상태를 외부에서 확인하고 문제가 생기면 **사장님과의 다츠 대화에 직접 보고해 줘.** 수파나 씽크패드가 응답하지 않을 때도 확인된 내용부터 알려 줘. 텔레그램으로 보내거나 다른 담당자에게 전달하지 마.
 
+## 클라우드 감시와 다츠 읽기 경로
+
+2026-12-18 KST부터 수파베이스의 `waterbe-guard-tick`이 매분 점검해.
+기존 수파베이스 SQL 읽기 권한으로 아래 두 뷰를 조회해. 알림함은
+[감시 DB](../../supabase/migrations/20261217235415_waterbe_guard.sql)와
+[정기 실행 설정](../../supabase/migrations/20261217235716_waterbe_guard_schedule.sql)에서 관리해.
+앱용 공개 API로 노출하지 않아. 기존 연결에 해당 뷰 조회 권한이 없으면 점검 불가로 보고해.
+
+```sql
+select * from waterbe_guard.dot_status;
+select id, observed_at at time zone 'Asia/Seoul' as kst, issue, event
+from waterbe_guard.dot_feed
+where observed_at >= now() - interval '3 hours' order by id desc limit 100;
+```
+
+- `issues`는 진행 중인 장애, `stale`은 감시 중단 여부야. 조회 실패나 3분 초과 미갱신을
+  정상으로 보지 마. 수파 전체 중단은 내부에서 기록할 수 없으니 외부에서 연결 실패를 별도로 보고해.
+- `incident`는 새 장애, `recovery`는 복구야. 이전에 읽은 마지막 ID 이후를 확인해.
+  점검 공백이 길면 시간 제한을 빼고 ID 순으로 이어 읽어. 같은 ID를 중복 보고하지 마.
+- 매장별 connection, sync, collection, full_read와 기존 watch를 구분해. history.queue는
+  5분 넘은 미전송 또는 격리, backup.pending은 15분 초과 미러 대기야. 백업 체인은 5분 간격으로 점검해.
+  sales.execution은 16시간 이내 완료 기록 유무야. 실제 매출 발생 여부는 따로 확인해.
+- backup.restore는 [Drive 복원 시험](ALL_DATA_BACKUP_GUIDE.md#매일-자동-복원-시험),
+  projects.contract는 [세 저장소 교차 검사](PROJECT_INTEGRATION_GUIDE.md#자동-교차-검사)를 확인해.
+- 별도 클라우드 조건부 알림은 한 시간마다 확인하도록 등록했다. DB가 기록한 사건, 외부 자동화의 실행,
+  다츠 대화에 실제 도착한 알림을 구별해. 다츠의 별도 대화 수신이나 즉시 푸시를 추정하지 마.
+
 ## 시작할 때
 
 - 대상은 씨코드 수파 프로젝트 `seacode`와 왕십리·마포·미아·월계·문어팀이야. 시각은 모두 한국시간으로 표시해.

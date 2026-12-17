@@ -38,6 +38,29 @@ python scripts/check_waterbe.py --project waterbe --mode release
   종료 코드 0은 조회와 규격 검사가 끝났다는 뜻이다. stale, monitor_ok, pending, gaps 및 확인 시각을 따로 읽는다.
   설치 버전, 물리 저울, 실제 복원은 별도 검증한다. 업무 명령을 자동 전송하지 않는다.
 
+## 자동 교차 검사
+
+세 저장소의 [GitHub Actions](../../.github/workflows/compatibility.yml)는 push·PR에서 각자
+실제 코드와 계약을 검사한다. main 푸시, main 수동 실행, 매일 03:27 KST 예약 실행에서는
+[결과 전송기](../../scripts/report_waterbe.py)가 검사 성공 여부와 공통 검사기의 SHA-256을 전송한다.
+검사기에는 명령·자료 예제의 정규화 해시, 매장 매핑, 핵심 API 권한 기준이 들어 있다.
+PR과 다른 브랜치는 운영 결과를 바꾸지 않는다.
+
+[수파베이스 검증 함수](../../supabase/functions/waterbe-guard/index.ts)가 GitHub OIDC 서명, 본문 해시,
+저장소와 소유자 ID, 워크플로 경로, main, 실행 환경을 확인한다. 세 프로젝트의 최신 검사 결과가
+모두 성공하고 검사기 해시가 같으며 36시간 이내일 때 통과한다. 오래된 실행은 최신 결과를 덮지 못한다.
+소스나 키를 타 저장소와 공유하지 않는다. 개별 푸시가 나머지 두 저장소의 테스트를 다시 돌리지는 않는다.
+전송 실패 시 GitHub 작업 실패를 확인하고, [다츠 감시](DOT_MONITORING_GUIDE.md)에서 누락·만료를 대조한다.
+
+```sql
+select project, left(revision, 7), received, passed, waterbe_guard.contract_check() as matched
+from waterbe_guard.contracts order by project;
+```
+
+기준을 함께 개정하는 동안 불일치가 정상적으로 차단될 수 있다. 세 main을 모두 반영한 후
+최신 실행의 실패 단계만 다시 확인한다. 과거 실행으로 덮지 않는다. 게시 전 release 모드는 계속 필수다.
+검사기·보고 코드와 대상 지침을 세 저장소에서 함께 검토한다.
+
 ## 호환성 검사 범위
 
 [공통 검사기](../../scripts/check_waterbe.py)의 원본은 워터비에 둔다. 양쪽 프로젝트의

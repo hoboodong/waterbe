@@ -9,6 +9,27 @@
 운영 상태는 `~/.local/bin/waterbe-backup-status`로 확인한다.
 실행 설정·성공 증거·최신 자료 시각·독립 복원·예약 실행 여부를 구분한다.
 
+## 매일 자동 복원 시험
+
+매일 04:17 KST(UTC 전날 19:17) 수파베이스 Cron `waterbe-drive-drill`이
+[검증 함수](../../supabase/functions/waterbe-guard/index.ts)에 2분 동안 한 번만 쓸 수 있는 작업을 요청한다.
+서버가 완료된 baseline·history·namseon·daeyoung 최신 묶음과 다섯 매장의 최신 미러 페이지를 고른다.
+[복원 코드](../../supabase/functions/waterbe-guard/restore.ts)는 Drive에서 내려받은 바이트의 SHA-256을
+DB 기준값과 대조하고, 압축 해제·레코드·페이지 식별·상위 해시를 검증한다.
+임시 폴더에 9종을 별도 JSONL 파일로 복원하고 다시 열어 행과 내용을 대조한 뒤 정리한다.
+업무 DB나 원본 파일에 쓰지 않는다. 전체 이력 재구성, 이전 PC의 SQLite 12개, Auth·Storage 전체는 대상 밖이다.
+
+```sql
+select requested, started, finished, passed, phase, counts
+from waterbe_guard.drills order by id desc limit 5;
+```
+
+실패, 8분 초과 미완료, 30시간 동안 성공 기록이 없으면 [다츠 알림함](DOT_MONITORING_GUIDE.md)에 기록한다.
+실패 시 단계와 마지막 성공 시각을 확인한다. 오류 원문·인증 자료·원본 레코드를 기록하지 않는다.
+관리자가 승인된 재검증을 실행할 때는 `select waterbe_guard.request_drill()`로 새 시험 한 건만 요청한다.
+2026-12-18 08:55, 08:58 KST에 실제 Drive 자료로 두 번 성공했다. 두 번 모두 기준본 17건,
+이력 52건, 남선 2묶음, 대영 4묶음, 매장별 한 페이지였다. 설정 중 초기 실패도 이력에 보존했다.
+
 ## 수파베이스에서 Google Drive로 보내는 백업
 
 2026-12-17 KST 확인. 이 경로는 두 PC가 모두 꺼져 있어도 독립적으로 실행된다.
