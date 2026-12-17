@@ -29,6 +29,32 @@
   보관 자료 외에 씽크패드 전용 작업 DB나 인증 자료, 전체 Supabase를 복제하는 절차가 아니다.
   기존 백업을 종료하거나 원본을 지우려면 별도 승인과 대상별 복원 검증이 필요하다.
 
+## 두 PC 없이 복원하기
+
+2026-12-18 KST 독립 시험 `waterbe-cloud-stores-20261218`에서 12월 17일 03:34 KST 기준
+구글 드라이브의 중앙 SQLite 12개와 복구 파일 1,163개를 새 클라우드 임시 공간에서 복원했다.
+103개 객체 중 97개는 Drive 연결 도구로, 256MiB 초과 6개는 기존 인증 호스트의 Drive 다운로드로 준비했다.
+새로 복원한 각 DB의 SQLite 무결성, 외래키, 논리 해시를 검증했다. 비교용 복원본은 사용 후 정리했다.
+운영 서버를 복원본으로 전환하거나 인증 정보를 복사하지 않았다.
+
+1. 별도의 승인된 Drive 계정으로 복원 시점의 manifest와 참조 파일을 내려받는다.
+   큰 파일은 일반 Drive 다운로드를 쓴다. 기존 PC의 계정 파일은 필요 없다.
+   무결성 기준은 신뢰된 최신 proof의 SHA-256이다. 해당 시험의 기준은
+   `304917bae9214bf2076293ed62cb02cacc312e2de6c0636abeb24fbf26ea9995`이다.
+2. [오프라인 복원기](../../scripts/cloud/restore_legacy.py)는 Python 3.11 이상에서 동작한다.
+   root에는 원래 파일명 또는 SHA-256 이름의 객체, row-manifest-해시.json 또는 manifest를 둔다.
+   `python3 scripts/cloud/restore_legacy.py ROOT SHA256 NEW_OUTPUT --verify-only`로 검증한다.
+   실제 복원본이 필요하면 새 경로에서 --verify-only를 뺀다. --only DB명 또는 --only recovery도 가능하다.
+   운영 경로, 기존 DB, SSH, 실행 중인 중앙 워커에 연결하지 않는다. 새 호스트에서만 실행하고 복구한 코드는 검토 전 실행하지 않는다.
+3. 수파베이스의 새 백업은 별도 형식이다. [Drive 묶음 복원기](../../scripts/cloud/restore_drive.py)는
+   `python3 scripts/cloud/restore_drive.py ROOT NEW_SQLITE`로 선택한 자료를 꺼내 다시 읽어 비교한다.
+   ROOT의 anchors.json에는 baseline, history, namseon, daeyoung별로 완료된 waterbe_ops.packs의
+   digest(sha256), content_sha, items를, 다섯 store_id별로 archives와 mirror에서 확인한
+   bundle_hash(sha256), digest, seq를 기록한다. 각 키와 같은 이름으로 Drive 파일을 둔다.
+   시험에서는 스트림별 한 묶음과 다섯 매장별 한 페이지를 검증했다. 전체 이력의 재구축이나 Auth·Storage 재해 복구 시험은 아니다.
+4. 이전 작업 DB는 보존용이다. 새 작업의 원본은 수파베이스와 각 매장에 있다. 오래된 쓰기 큐를 재가동하지 않는다.
+   두 PC가 꺼지면 기존 03:30 로컬 백업은 멈추며 수파베이스 백업과 매장 자료 전송은 계속된다.
+
 ## 범위와 원본
 
 담당 소스는 `scripts/logical_backup/`, 실행 호스트는 ThinkPad이다.

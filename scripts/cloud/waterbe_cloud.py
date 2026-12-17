@@ -11,6 +11,7 @@ import re
 import secrets
 import stat
 import sys
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -78,6 +79,19 @@ async def connect():
 async def invoke(session, name, args):
     result = await session.call_tool(name, args)
     if result.is_error:
+        try:
+            error = json.loads(result.content[0].text).get("state")
+        except (ValueError, AttributeError, IndexError):
+            error = None
+        if error in {
+            "approval_required",
+            "expired",
+            "device_unavailable",
+            "baseline_mismatch",
+            "refresh_required",
+            "execution_unknown",
+        }:
+            raise ValueError(f"Cloud action: {error}. Check the original operation ID.")
         raise ValueError("Cloud tool refused or unavailable")
     return json.loads(result.content[0].text)
 
@@ -94,7 +108,7 @@ def serve():
 
     server = MCPServer(
         "waterbe-cloud",
-        instructions="읽기 전용. waterbe_start와 담당 지침부터 확인한다.",
+        instructions="실장비 명령은 해당 사용자 요청과 별도 승인이 필요하다. waterbe_start와 담당 지침부터 확인한다.",
     )
     for tool in (guides.waterbe_find_guides, guides.waterbe_read_guide):
         server.tool(annotations=guides.LOCAL)(tool)
@@ -116,26 +130,102 @@ def serve():
             "waterbe_call", operation=operation, parameters=parameters or {}
         )
 
+    @server.tool(annotations=guides.QUERY)
+    async def waterbe_prepare_action(
+        operation_id: str, operation: str, parameters: dict
+    ) -> dict:
+        """입력 검증과 승인용 지문 생성. 매장 작업을 실행하지 않는다."""
+        return await remote(
+            "waterbe_prepare_action",
+            operation_id=operation_id,
+            operation=operation,
+            parameters=parameters,
+        )
+
+    @server.tool(annotations=guides.ACTION)
+    async def waterbe_submit_action(
+        operation_id: str, operation: str, parameters: dict
+    ) -> dict:
+        """사용자 요청과 별도 승인에 일치하는 작업을 1회 제출한다. 결과는 원 ID로 조회한다."""
+        return await remote(
+            "waterbe_submit_action",
+            operation_id=operation_id,
+            operation=operation,
+            parameters=parameters,
+        )
+
+    @server.tool(annotations=guides.QUERY)
+    async def waterbe_action_status(operation_id: str) -> dict:
+        """원 ID의 승인·제출·처리 상태 확인. 작업을 반복하지 않는다."""
+        return await remote("waterbe_action_status", operation_id=operation_id)
+
     server.run()
+
+
+def approval_sql(preview):
+    """Print a single-use grant for an administrator to review. No DB access."""
+    # Hash only the validated, normalized server result. Never execute text
+    # returned by a tool. SQL fields below come from closed sets or digests.
+    payload = {k: preview[k] for k in ("operation_id", "operation", "parameters")}
+    op = payload["operation"]
+    oid = str(uuid.UUID(payload["operation_id"]))
+    store = payload["parameters"]["store"]
+    if store not in ("mapo", "mia", "mooner", "wangsimni", "wolgye") or op not in (
+        "scale.products.refresh",
+        "scale.texts.refresh",
+        "scale.collect",
+        "scale.day.read",
+        "scale.product.change",
+        "scale.text.change",
+    ):
+        raise ValueError("Unknown scope")
+    data = json.dumps(
+        payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    )
+    sha = hashlib.sha256(data.encode()).hexdigest()
+    if sha != preview.get("fingerprint") or oid != payload["operation_id"]:
+        raise ValueError("Re-prepare the exact request")
+    client = hashlib.sha256(credential().encode()).hexdigest()
+    print(
+        "insert into waterbe_mcp.permits(operation_id,client_hash,action,store_id,fingerprint) "
+        f"values ('{oid}','{client}','{op}','{store}','{sha}') returning operation_id,action,store_id,approved_at"
+    )
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("command", help="enroll-sql, stdio, list, or operation name")
+    p.add_argument(
+        "command",
+        help="enroll-sql, approval-sql, stdio, list, start, prepare_action, submit_action, action_status or read name",
+    )
     p.add_argument("parameters", nargs="?", default="{}")
     args = p.parse_args()
-    if args.command == "enroll-sql":
+    if args.command == "approval-sql":
+        approval_sql(json.load(sys.stdin))
+    elif args.command == "enroll-sql":
         enrollment()
     elif args.command == "stdio":
         serve()
     else:
-        if args.command == "list":
+        parameters = (
+            json.load(sys.stdin)
+            if args.parameters == "-"
+            else json.loads(args.parameters)
+        )
+        if args.command in (
+            "prepare_action",
+            "submit_action",
+            "action_status",
+            "start",
+        ):
+            request = remote("waterbe_" + args.command, **parameters)
+        elif args.command == "list":
             request = remote("waterbe_list_operations")
         else:
             request = remote(
                 "waterbe_call",
                 operation=args.command,
-                parameters=json.loads(args.parameters),
+                parameters=parameters,
             )
         print(json.dumps(asyncio.run(request), ensure_ascii=False, indent=2))
 

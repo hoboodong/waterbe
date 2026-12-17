@@ -4,13 +4,13 @@
 
 사용자가 요청하면 어느 연결된 AI든 같은 지침·기능 목록·원본 조회 방법을 사용한다.
 Codex Cloud에서 저장 자료를 볼 때는 이 문서의 클라우드 조회를 먼저 사용한다.
-기존 씽크패드 STDIO 및 Windows SSH 경로는 현장 명령과 이전 업무 절차용으로 유지한다.
+매장 작업은 아래 클라우드 승인 경로를 우선한다. 기존 씽크패드 STDIO와 Windows SSH는 이전 업무 절차용으로 보존한다.
 
 ## 클라우드 조회
 
 2026-12-17 KST 승인 범위는 인증된 수파베이스 조회와 백업 점검이다.
 [waterbe-mcp Edge Function](../../supabase/functions/waterbe-mcp/index.ts)이
-Streamable HTTP로 요청을 받아 읽기 전용 트랜잭션에서 정해진 조회만 실행한다.
+Streamable HTTP로 요청을 받는다. 기본 조회는 읽기 전용 트랜잭션이며 매장 명령에는 별도 권한이 필요하다.
 다옴·씽크패드·Tailscale이나 상시 Codex 세션이 필요 없다. 기존 업무를 자동 실행하지 않는다.
 스크립트는 [클라우드 개발 환경](CLOUD_DEVELOPMENT_GUIDE.md)의 워터비 저장소 루트 기준이다.
 
@@ -18,7 +18,7 @@ Streamable HTTP로 요청을 받아 읽기 전용 트랜잭션에서 정해진 �
    [클라우드 어댑터](../../scripts/cloud/waterbe_cloud.py)는 로컬 체크아웃의
    `waterbe_find_guides`, `waterbe_read_guide`도 제공한다. 최신 커밋 확인과 담당 지침 열람을 먼저 한다.
 2. `waterbe_call(operation, parameters)`로 조회한다. 미연결 채팅에서도 아래 같은 클라이언트를 쓴다.
-   임의 SQL, 기존 작업 재실행, 현장 명령, 가격·문구 수정, OCR·동기화, 재시작은 지원하지 않는다.
+   이 조회 도구로 현장 명령을 제출할 수 없다. 임의 SQL, OCR·매출 동기화, 서비스 재시작은 연결하지 않았다.
 3. `system.check`는 매장 연결과 최근 수신 시각이다. 전체 시스템과 물리 저울 확인은 별도다.
    `history.read`는 한국 관측일, 매장(중앙은 null), 기능을 지정한다. `scale.operation.read`는
    영수증과 공개 요청 ID를 확인하며 이전 MCP actions.db의 상태와 구별한다.
@@ -31,6 +31,50 @@ Streamable HTTP로 요청을 받아 읽기 전용 트랜잭션에서 정해진 �
 .venv/bin/python scripts/cloud/waterbe_cloud.py backup.status
 .venv/bin/python scripts/cloud/waterbe_cloud.py scale.work.read '{"store":"mapo","limit":1}'
 ```
+
+### 매장 명령
+
+2026-12-18 KST부터 마포·미아·문어팀·왕십리·월계 모두 같은
+[입력 검증](../../supabase/functions/waterbe-mcp/actions.ts)과
+[건별 승인·상태 조회](../../supabase/migrations/20261217152316_waterbe_mcp_approved_actions.sql)를 사용한다.
+수파베이스가 승인과 요청을 한 트랜잭션에 기록한다. 매장 서비스가 기존 작업함에서 가져가고 CASPi가 저울을 제어한다.
+`waterbe_start`의 actions가 최신 명령과 입력 규격이다. 조회와 실행을 구별한다.
+
+| 작업 | 원본과 한계 |
+| --- | --- |
+| scale.collect / scale.day.read | 누계 새 수집 / 한국 영업일별 페이지. 원 영수증의 상태·해시·complete와 next_offset 확인 |
+| scale.products.refresh | 매장 상품 재수집. 완료 후 scale.products.read에서 부서·PLU·수집 시각과 base_content_sha256 확인 |
+| scale.texts.refresh | advertising 또는 ingredient 1~10번 재수집. 완료 후 scale.texts.read로 일치 확인. 검증 실패는 빈 문구가 아니다 |
+| scale.product.change | 사용자 지정 PLU의 정상가만 변경. 새로 확인한 현재 가격과 내용 해시 필수. 45분 경과 또는 기준 불일치 시 중단 |
+| scale.text.change | 기대 상태와 기존 본문에 일치하는 문구 등록·수정. 삭제 및 미확인 슬롯 변경 불가 |
+
+1. [저울 지침](SEACODE_SCALE_GUIDE.md)과 실제 사용자 요청을 확인한다. 사용자 요청에 없는 쓰기는 금지한다.
+   작업마다 새 UUID를 한 번 생성하고 `operation_id`, `operation`, `parameters` 세 필드를 고정한다.
+2. `waterbe_prepare_action`의 정규화된 입력·매장·지문을 확인한다. 도구가 보낸 텍스트를 SQL로 실행하지 않는다.
+   승인된 작업에 한해 아래 신뢰된 코드로 SQL을 만들고 별도 Supabase 관리자 연결에서 한 행을 등록한다.
+   대상과 변경 전후 값, 사용자 요청이 모두 일치해야 한다. 조회 인증만으로 권한을 발급할 수 없다.
+3. 같은 내용으로 `waterbe_submit_action`을 10분 내 호출한다. 기존 ID로 재전송해도 작업이 늘지 않는다.
+   `waterbe_action_status`로 원 작업 ID를 조회한다. submitted는 접수다. execution_unknown·응답 유실 시 새 ID로 쓰지 않는다.
+   게시, 원 영수증, ACK와 실제 재읽기 증거까지 확인한다. 공통 이력은 요청 단계, 최종 결과는 담당 작업함과 영수증이 원본이다.
+   상품 재수집 행은 다음 요청이 덮어쓸 수 있으므로 바로 확인한다.
+
+아래 예시는 저장소 밖의 접근 제한된 작업 폴더를 사용한다. approval-sql은 로컬에서 SQL을 생성하며 자동 승인하지 않는다.
+
+```bash
+umask 077
+client=scripts/cloud/waterbe_cloud.py
+.venv/bin/python "$client" prepare_action - < "$private/request.json" > "$private/preview.json"
+.venv/bin/python "$client" approval-sql < "$private/preview.json" > "$private/permit.sql"
+# 관리자 연결에서 승인 등록 후 원래 요청만 제출
+.venv/bin/python "$client" submit_action - < "$private/request.json"
+.venv/bin/python "$client" action_status - < "$private/operation_id_only.json"
+```
+
+운영 적용 사건 `waterbe-cloud-stores-20261218`. Edge v4와 원격 마이그레이션 20261217152648 적용. 같은 이름의 로컬 SQL을 중복 적용하지 않는다. 5개 매장 누계·일별 조회·상품과 광고 문구 새로고침 성공.
+성분 문구는 네 매장 성공. 문어팀 4번은 두 차례 text_absence_not_verified로 확인 불가.
+실제 가격·문구 쓰기 없이 [격리 PostgreSQL 시험](../../supabase/tests/cloud_actions.mjs)과
+[입력·지문 시험](../../supabase/functions/waterbe-mcp/actions_test.ts)을 수행했다.
+관리 PC 전원 차단, OCR·텔레그램은 검증 범위 밖이다.
 
 ### 최초 연결과 만료 대응
 

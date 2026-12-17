@@ -1,6 +1,8 @@
 {
   "version": 1,
   "operations": [
+    {"id":"scale.products.refresh","owner":"cascl5200","effect":"sync","state":"native","source":"scale_refresh_requests","guide":"docs/guides/WATERBE_MCP_GUIDE.md","entry":"waterbe-cloud waterbe_prepare_action","caution":"Per-request permit required. Verify completion and capture time."},
+    {"id":"scale.texts.refresh","owner":"cascl5200","effect":"sync","state":"native","source":"scale_text_refresh_requests","guide":"docs/guides/WATERBE_MCP_GUIDE.md","entry":"waterbe-cloud waterbe_prepare_action","caution":"Per-request permit required. Covers slots 1-10. Do not infer missing on failure."},
     {"id":"backup.status","owner":"waterbe","effect":"read","state":"native","source":"waterbe_ops and caspi_link Drive manifests","guide":"docs/guides/ALL_DATA_BACKUP_GUIDE.md","entry":".venv/bin/python scripts/cloud/waterbe_cloud.py backup.status","caution":"Cloud MCP only. Check time, gaps and pending transfers. Restore not tested."},
     {"id":"scale.collection.status","owner":"cascl5200","effect":"read","state":"native","source":"caspi_link.aggregate_collections","guide":"docs/guides/WATERBE_MCP_GUIDE.md","entry":"waterbe-cloud waterbe_call scale.collection.status","caution":"Cloud MCP only. Requires store. Collection metadata only."},
     {"id":"system.check","owner":"waterbe","effect":"read","state":"gateway","source":"Direct Supabase CLI, ThinkPad manager/history, registered CASPi state","guide":"docs/guides/SYSTEM_CHECK_GUIDE.md","entry":"python scripts/waterbe_api.py call system.check","caution":"Read-only. Uses local CLI authentication and SSH thinkpad; no credential copying. available means evidence retrieval, not business/device health. Partial failures remain explicit."},

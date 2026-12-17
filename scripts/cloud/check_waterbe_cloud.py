@@ -55,6 +55,33 @@ async def test_remote():
             set(cases) == set(start["operations"]) == {o["operation"] for o in listed},
             "catalog",
         )
+        check(
+            {item["operation"] for item in start["actions"]}
+            == {
+                "scale.products.refresh",
+                "scale.texts.refresh",
+                "scale.day.read",
+                "scale.collect",
+                "scale.product.change",
+                "scale.text.change",
+            },
+            "action catalog",
+        )
+        item = {
+            "operation_id": str(uuid.uuid4()),
+            "operation": "scale.collect",
+            "parameters": {"store": "mapo"},
+        }
+        preview = await client.invoke(session, "waterbe_prepare_action", item)
+        check(
+            len(preview["fingerprint"]) == 64
+            and preview["parameters"] == item["parameters"],
+            "preview",
+        )
+        current = await client.invoke(
+            session, "waterbe_action_status", {"operation_id": item["operation_id"]}
+        )
+        check(current.get("state") == "unknown", "preview created work")
         for op, params in cases.items():
             try:
                 result = await client.invoke(
@@ -136,6 +163,9 @@ async def test_stdio():
                 "waterbe_call",
                 "waterbe_find_guides",
                 "waterbe_read_guide",
+                "waterbe_prepare_action",
+                "waterbe_submit_action",
+                "waterbe_action_status",
             },
             "unexpected tool list",
         )
