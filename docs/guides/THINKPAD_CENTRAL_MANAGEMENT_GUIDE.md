@@ -2,11 +2,10 @@
 
 ## 담당과 실행 장소
 
-중앙 프로그램의 운영 담당은 씽크패드의 워터비 Codex CLI다. 사용자 창구는 기존
-Telegram–Waterbe 대화이며 작업 경로는 `/home/sdg/waterbe`다. 새 세션도 이 문서와
-AGENTS/WATERBE_GUIDE를 읽고 현재 원본으로 판단한다. Windows에서도 개발·점검·요청형
-매출 동기화·OCR·검산을 수행할 수 있지만 중앙 상시 워커는 다시 켜지 않는다.
-[운영 실행 기준](OPERATING_EXECUTION_GUIDE.md)을 따른다. 시코드 UI/앱 구현과 카스씨엘 저울 통신의
+아래 절차는 씽크패드의 이전 중앙 프로그램과 `/home/sdg/waterbe` 자료를 점검할 때 사용한다.
+5개 매장 원격 요청·수집은 [클라우드 MCP](WATERBE_MCP_GUIDE.md)에서 확인한다.
+과거 PC 워커를 동시에 실행하지 않는다. 텔레그램은 다츠 담당으로 분리하며 이 문서로
+봇 설정을 변경하지 않는다. 현행 실행 장소는 [운영 실행 기준](OPERATING_EXECUTION_GUIDE.md)을 따른다. 시코드 UI/앱 구현과 카스씨엘 저울 통신의
 소유권은 바뀌지 않는다. 각 프로젝트 변경 전 해당 AGENTS와 담당 지침을 읽는다.
 
 ## Codex 시작과 MCP 발견 — 2026-10-21

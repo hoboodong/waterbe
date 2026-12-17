@@ -8,7 +8,7 @@
 
 공개 latest.json: 1.0.4+2286, 실제 versionCode4286,
 sourceCommit dff55e03611d4829f094264f82f94397f03fe3b2.
-시코드 origin/main 4a1b4f8은 위 배포 커밋 이후 GUILD 문서만 변경됐다.
+시코드 origin/main 4a1b4f8은 위 배포 커밋 이후 운영 기록 문서만 변경됐다.
 Windows D:/dev/seacode_new는357ef69의 dirty 작업본이라 자동 갱신하지 않고
 git show origin/main으로 배포 계열 코드를 읽었다. OneDrive의 구 작업본은 분석에서 제외했다.
 
@@ -101,7 +101,7 @@ _replaceLocalSnapshot은 SQLite 트랜잭션에서 삭제/행별 삽입으로 �
   실패 회전으로 다른 작업을 계속 처리한다. 물리 저울 쓰기 계약은 유지한다.
 - 중첩 새로고침을 억제하고 출력기록 저장을 100건 batch로 처리한다.
 - 회귀 303건 통과/기존 1건 건너뜀. 마지막 추가 변경의 집중 검증도
-  38건 통과/동일 1건 건너뜀. 상세: 앱 `docs/APP_PERFORMANCE_GUIDE.md`, `GUILD.md`.
+  38건 통과/동일 1건 건너뜀. 상세: 앱 `docs/APP_PERFORMANCE_GUIDE.md`, `OPERATIONS_HISTORY.md`.
 - 앱 배포/설치 전 현장 폰에는 반영되지 않는다. 실제 폰 장시간 프레임·메모리·ANR
   검증과 부분 다운로드 설계는 남았다. 운영 작업 삭제/강제 완료/저울 변경은 하지 않았다.
 - 후속 사용자 배포 요청으로 앱 소스 `3d80495a6e86c02a1df2c4e9f86c968c18b94102`
@@ -109,6 +109,6 @@ _replaceLocalSnapshot은 SQLite 트랜잭션에서 삭제/행별 삽입으로 �
   SHA256 `df8579b8d497e1125b8fd117ed92a3492d135d118889e3728d95408be668279e`
   로컬/독립 다운로드 일치, latest.json/sourceCommit 및 잠금 부재 확인.
   첫 빌드의 PC native 메모리 부족은 업로드 전에 실패했으며 빌드 메모리 제한 보완 후
-  재빌드 성공했다. 상세 실패/복구/검증은 앱 GUILD.md에 남겼다.
+  재빌드 성공했다. 상세 실패/복구/검증은 앱 OPERATIONS_HISTORY.md에 남겼다.
 - 실제 폰 설치/장시간 검증은 아직 미확인. 후속 사용자 푸시 요청으로 앱 소스와
   배포 기록 및 이 진단 기록을 각 저장소 origin/main에 게시한다.

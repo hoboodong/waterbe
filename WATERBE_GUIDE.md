@@ -1,7 +1,7 @@
 # 워터비 업무 안내
 
 워터비는 매장의 상품·원재료를 준비하고 생산·포장·판매하며, 인력·품질·재고·매출을 관리한다.
-시코드 앱은 현장 업무, CASPi는 저울 통신, 씽크패드 중앙은 상시 수집·연결을 맡는다.
+시코드 앱은 현장 업무, CASPi는 저울 통신, Supabase와 매장별 서비스는 원격 요청·수집을 맡는다.
 프로젝트별 책임과 원본은 [프로그램 역할](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md)에서 확인한다.
 
 이 문서가 공통 입구다. **요청할 업무 → 담당 지침 → 원본·실행 → 결과 확인·기록** 순서로 찾는다.
@@ -42,11 +42,11 @@
 | --- | --- |
 | CASPi·중앙 프로그램 버전·실행 파일 대조 | [프로그램 버전 관리](docs/guides/PROGRAM_VERSION_GUIDE.md) |
 | Codex Cloud 새 채팅·개발 도구 복원·시코드 디버그 APK 검사 | [클라우드 개발 환경](docs/guides/CLOUD_DEVELOPMENT_GUIDE.md) |
-| AI 공통 지침·기능 발견·클라우드 및 씽크패드 MCP 연결 | [워터비 MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md) |
+| AI 공통 지침·기능 발견·클라우드 MCP 연결과 이전 PC 경로 | [워터비 MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md) |
 | 상시 워커와 요청형 작업의 실행 장소 | [운영 실행 기준](docs/guides/OPERATING_EXECUTION_GUIDE.md) |
 | 현재 채팅에서 수파·중앙·CASPi 전체 점검 | [통합 시스템 점검](docs/guides/SYSTEM_CHECK_GUIDE.md) |
 | 프로그램 구성·프로젝트별 책임·구현 상태 | [프로그램 역할 지침](docs/guides/PROGRAM_RESPONSIBILITIES_GUIDE.md) |
-| 씽크패드 코덱스 중앙 프로그램 관리 | [중앙 관리 지침](docs/guides/THINKPAD_CENTRAL_MANAGEMENT_GUIDE.md) |
+| 이전 씽크패드 중앙 프로그램 관리 | [중앙 관리 지침](docs/guides/THINKPAD_CENTRAL_MANAGEMENT_GUIDE.md) |
 | 수파베이스 → Drive 점검·중앙 변경분 백업·독립 복원 | [전체 백업 지침](docs/guides/ALL_DATA_BACKUP_GUIDE.md) |
 | 이전 중앙 백업 방식과 원복 참고 | [중앙 백업 지침](docs/guides/CENTRAL_BACKUP_GUIDE.md) — 현재 방식은 전체 백업 지침 확인 |
 | 네 매장 작업/조회 기록의 변경분 백업 세부 | [네 매장 변경분 백업](docs/guides/FOUR_STORE_BACKUP_GUIDE.md) — 전체 백업과 적용 범위 구분 |

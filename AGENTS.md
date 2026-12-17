@@ -22,12 +22,11 @@ Codex Cloud의 `/workspace`에서 워터비 개발을 시작하거나 재개할 
   채팅 기억이나 추정으로 기존 합의처럼 적용하지 않는다. 지침 부재·충돌 시
   [지침 관리 기준](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#지침-유무와-판단-기준)을 따른다.
 
-- 활성 중앙 워커는 모두 씽크패드에서 실행한다. Windows 예약 작업을 다시 켜거나
-  Windows 정지본 DB를 최신 원본으로 쓰지 않는다. 현재 상태/경로/보류 범위는
-  [중앙 이전 기록](docs/plans/THINKPAD_CENTRAL_MIGRATION.md)과 공통 접속 지침을 따른다.
-  이는 현재 상시 통신·수집 워커의 실행 기준일 뿐 업무별 호스트 제한이 아니다.
-  개발·점검·매출 동기화·OCR·검산은 양쪽 모두 가능하며 환경·성능·접속에 따라
-  선택한다. [운영 실행 기준](docs/guides/OPERATING_EXECUTION_GUIDE.md)을 따른다.
+- 5개 매장의 원격 조회·수집과 승인된 저울 명령은 Supabase와 매장별 서비스가 처리한다.
+  [운영 실행 기준](docs/guides/OPERATING_EXECUTION_GUIDE.md)과
+  [클라우드 MCP](docs/guides/WATERBE_MCP_GUIDE.md)에서 작업별 권한과 검증 범위를 확인한다.
+  PC의 정지된 워커를 다시 켜거나 이전 DB를 최신 원본으로 사용하지 않는다.
+  개발·OCR·검산·요청형 동기화는 해당 도구와 원본 접근이 가능한 환경에서 수행한다.
 
 - 씽크패드 원격 실행·파일 전송은 [씽크패드 공통 접속](docs/guides/THINKPAD_CONNECTION_GUIDE.md)을 따른다. 두 호스트의 파일과 실행 주체를 구별한다.
 

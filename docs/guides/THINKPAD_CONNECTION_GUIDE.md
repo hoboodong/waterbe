@@ -2,12 +2,10 @@
 
 ## 현재 중앙 운영 입구
 
-중앙 점검·복구 담당 Codex는 [중앙 관리 지침](THINKPAD_CENTRAL_MANAGEMENT_GUIDE.md)을
-읽는다. `~/.local/bin/waterbe-central manage check`가 공통 관리 입구다.
-
-모든 활성 중앙 워커의 실행 주체는 씽크패드다. Windows 예약 작업을 다시 켜지 않는다.
-이는 상시 통신·자동 수집의 기준이며 요청형 매출 동기화·OCR·검산까지
-씽크패드 전용으로 제한하지 않는다. [운영 실행 기준](OPERATING_EXECUTION_GUIDE.md)을 따른다.
+현행 매장 작업은 [운영 실행 기준](OPERATING_EXECUTION_GUIDE.md)과
+[클라우드 MCP](WATERBE_MCP_GUIDE.md)를 따른다. 아래는 이전 PC 자료와 서비스에
+접근할 때만 쓴다. [중앙 관리 지침](THINKPAD_CENTRAL_MANAGEMENT_GUIDE.md)을 참고하되
+정지된 워커를 중복으로 켜지 않는다.
 Linux에서 `~/.local/bin/waterbe-central status` 또는
 `~/.local/bin/waterbe-central api call history.status`로 확인한다.
 Windows에서는 `ssh thinkpad '~/.local/bin/waterbe-central status'`를 사용한다.
@@ -21,7 +19,7 @@ Windows에서는 `ssh thinkpad '~/.local/bin/waterbe-central status'`를 사용�
 정전의 외부 감시/다른 컴퓨터 자동 복원은 이 운영 이전과 별도 과제다.
 
 설치 코드·상태·실제 성공·보류 범위는
-[중앙 이전 기록](../plans/THINKPAD_CENTRAL_MIGRATION.md)의 현재 실행 주체 항목을 따른다.
+[중앙 이전 기록](../plans/THINKPAD_CENTRAL_MIGRATION.md)에서 당시 기준을 확인한다.
 
 2026-10-05: Windows 중앙 PC에서 `ssh thinkpad` 키 인증 및 재접속 검증.
 호스트는 Tailscale `100.123.147.103`, 사용자 `sdg`다. 전용 키는

@@ -79,7 +79,7 @@ CAS의 기존 controller→app 규칙(`2` 접미사 제거)을 보존한다. Lin
 - 앱 `1.0.4+233` / Android `2233` 게시, 기존 서명 일치·서버 파일 SHA256·latest.json read-back 확인. APK SHA256: `bef9d214e841af68572deb855344accdd1d64859db827b02b8577f7637b83e1e`.
 - Flutter 53개 및 배포 도구 2개 테스트 통과. 서버 +231은 로컬 백업 후 정리했고 +232/+233을 유지한다.
 - 실제 저울/Pi 등록·수집 활성화·상품 복제·Git commit/push는 하지 않았다. Waterbe Store의 `setup_pending`을 유지한다. CAS 누계 스키마는 이번 배포 대상이 아니다.
-- 상세 근거는 SeaCode `GUILD.md`, `docs/stores/MOONER_DB_VALIDATION.md`에 기록했다.
+- 상세 근거는 SeaCode `OPERATIONS_HISTORY.md`, `docs/stores/MOONER_DB_VALIDATION.md`에 기록했다.
 
 ### 초기 준비 이력 (배포 전 상태)
 

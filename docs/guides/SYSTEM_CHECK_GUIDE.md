@@ -1,8 +1,24 @@
 # 여기서 전체 시스템 점검
 
 사용자가 '전체 점검', '수파/중앙/라즈 확인'을 요청하면 이 입구를 사용한다.
-실행 위치와 점검 창구는 다르다. 중앙 워커는 씽크패드에서만 실행하지만,
-이 명령은 현재 Windows 워터비 세션에서 전체 점검을 시작한다.
+먼저 [클라우드 MCP](WATERBE_MCP_GUIDE.md)에서 읽기 전용으로 확인한다.
+워터비 루트에서 인증된 클라이언트를 사용한다.
+
+```bash
+.venv/bin/python scripts/cloud/waterbe_cloud.py system.check
+.venv/bin/python scripts/cloud/waterbe_cloud.py history.status
+.venv/bin/python scripts/cloud/waterbe_cloud.py backup.status
+```
+
+매장별 연결과 최종 수신 시각, 이력의 최신성, [Drive 백업 상태](ALL_DATA_BACKUP_GUIDE.md)를
+각각 구분한다. 조회 실패나 오래된 기록은 미확인으로 표시한다. 이 결과만으로 물리 저울,
+앱 설치, Supabase 전체 성능까지 정상이라고 판단하지 않는다. 추가 점검은 해당 원본에서
+읽기 전용으로 수행하고 확인하지 못한 범위를 보고한다.
+
+## 기존 PC 진단이 필요한 경우
+
+아래 명령과 접속 조건은 이전 Windows·씽크패드 경로 전용이다. PC가 꺼져 있어도
+클라우드 경로는 독립적으로 확인한다. 점검을 위해 이전 워커를 켜지 않는다.
 
 ```powershell
 python scripts/waterbe_api.py call system.check
@@ -39,7 +55,7 @@ CASPi 저장 관측은 3분 초과 시 stale로 표시한다. 이는 최근성 �
 
 ## 준비와 한계
 
-이 호스트의 기존 Supabase CLI 로그인, ssh thinkpad 키 접속 및 씽크패드 매장 접속이
+위 PC 진단에는 이 호스트의 기존 Supabase CLI 로그인, ssh thinkpad 키 접속 및 씽크패드 매장 접속이
 필요하다. 다른 컴퓨터도 코드는 재사용하지만 호스트별 인증은 별도 준비한다.
 휴대폰 설치/화면/Bluetooth, 물리 저울 읽기·쓰기, 수파 I/O 예산·CPU·RAM,
 모든 앱 snapshot 필드 검사는 자동 확인 범위 밖이다. 이번 명령이 모든 업무 기능의
