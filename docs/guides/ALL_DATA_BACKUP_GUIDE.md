@@ -9,6 +9,26 @@
 운영 상태는 `~/.local/bin/waterbe-backup-status`로 확인한다.
 실행 설정·성공 증거·최신 자료 시각·독립 복원·예약 실행 여부를 구분한다.
 
+## 수파베이스에서 Google Drive로 보내는 백업
+
+2026-12-17 KST 확인. 이 경로는 두 PC가 모두 꺼져 있어도 독립적으로 실행된다.
+수파베이스 예약 작업 `waterbe-ops-backup`이 매분 전송할 변경을 찾는다. 운영 이력은 기준본과
+증분으로 나누고, 남선·대영 매출은 적재 원본 버전이 바뀔 때 처리한다. Edge Function
+`waterbe-ops-backup`은 Storage와 Drive에 보관한 파일의 SHA-256과 다운로드 결과를 검증한다.
+매장별 보관 자료는 별도로 `caspi_link.archives`와 `caspi_link.mirror`를 대조한다.
+
+[클라우드 MCP](WATERBE_MCP_GUIDE.md)의 `backup.status`를 사용한다.
+
+- `enabled`, `last_scheduler_check`, `monitor_at`, `monitor_ok`부터 본다.
+  `streams`의 기준본 마지막 번호와 이력 시작 번호를 `cutover_seq`와 비교한다.
+  `history_head`에는 아직 전송 시각이 되지 않은 새 사건도 포함된다.
+- 네 스트림과 다섯 매장별 건수, 이전 해시 연결 누락(`gaps`), 매출 버전 대기(`unmirrored_sales_sources`),
+  매장별 전송 대기(`pending`)를 확인한다. 새 자료는 다음 전송 후 다시 본다.
+  과거 시도 실패와 현재 누락을 구별한다. 파일 ID와 검증 기록은 독립 복원 시험을 대신하지 않는다.
+- 이전 SQLite 12개와 코드·설정·증거 파일은 아래 기존 백업을 유지한다. 매출·이력과 매장별
+  보관 자료 외에 씽크패드 전용 작업 DB나 인증 자료, 전체 Supabase를 복제하는 절차가 아니다.
+  기존 백업을 종료하거나 원본을 지우려면 별도 승인과 대상별 복원 검증이 필요하다.
+
 ## 범위와 원본
 
 담당 소스는 `scripts/logical_backup/`, 실행 호스트는 ThinkPad이다.

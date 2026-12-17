@@ -3,8 +3,61 @@
 ## 목적과 범위
 
 사용자가 요청하면 어느 연결된 AI든 같은 지침·기능 목록·원본 조회 방법을 사용한다.
-서버는 씽크패드에서 실행하고 Windows는 기존 SSH로 연결한다. 별도 HTTP 공개 주소나
-AI 모델·무인 작업·감시 스케줄을 추가하지 않는다. 접속할 때 STDIO 서버가 시작된다.
+Codex Cloud에서 저장 자료를 볼 때는 이 문서의 클라우드 조회를 먼저 사용한다.
+기존 씽크패드 STDIO 및 Windows SSH 경로는 현장 명령과 이전 업무 절차용으로 유지한다.
+
+## 클라우드 조회
+
+2026-12-17 KST 승인 범위는 인증된 수파베이스 조회와 백업 점검이다.
+[waterbe-mcp Edge Function](../../supabase/functions/waterbe-mcp/index.ts)이
+Streamable HTTP로 요청을 받아 읽기 전용 트랜잭션에서 정해진 조회만 실행한다.
+다옴·씽크패드·Tailscale이나 상시 Codex 세션이 필요 없다. 기존 업무를 자동 실행하지 않는다.
+스크립트는 [클라우드 개발 환경](CLOUD_DEVELOPMENT_GUIDE.md)의 워터비 저장소 루트 기준이다.
+
+1. Codex의 `waterbe-cloud`에서 `waterbe_start`, `waterbe_list_operations`로 지원 범위를 확인한다.
+   [클라우드 어댑터](../../scripts/cloud/waterbe_cloud.py)는 로컬 체크아웃의
+   `waterbe_find_guides`, `waterbe_read_guide`도 제공한다. 최신 커밋 확인과 담당 지침 열람을 먼저 한다.
+2. `waterbe_call(operation, parameters)`로 조회한다. 미연결 채팅에서도 아래 같은 클라이언트를 쓴다.
+   임의 SQL, 기존 작업 재실행, 현장 명령, 가격·문구 수정, OCR·동기화, 재시작은 지원하지 않는다.
+3. `system.check`는 매장 연결과 최근 수신 시각이다. 전체 시스템과 물리 저울 확인은 별도다.
+   `history.read`는 한국 관측일, 매장(중앙은 null), 기능을 지정한다. `scale.operation.read`는
+   영수증과 공개 요청 ID를 확인하며 이전 MCP actions.db의 상태와 구별한다.
+   `no_matching_rows`와 오류를 매출 0으로 바꾸지 않는다. [통합 운영 조회](DAILY_STORE_REPORT_GUIDE.md)를 따른다.
+   `backup.status` 해석은 [전체 백업 지침](ALL_DATA_BACKUP_GUIDE.md)을 따른다.
+
+```bash
+.venv/bin/python scripts/cloud/waterbe_cloud.py list
+.venv/bin/python scripts/cloud/waterbe_cloud.py system.check
+.venv/bin/python scripts/cloud/waterbe_cloud.py backup.status
+.venv/bin/python scripts/cloud/waterbe_cloud.py scale.work.read '{"store":"mapo","limit":1}'
+```
+
+### 최초 연결과 만료 대응
+
+- [비공개 등록부와 백업 조회 함수](../../supabase/migrations/20261217144908_waterbe_cloud_mcp.sql)는
+  Data API에 열지 않는다. Edge의 verify_jwt는 false이며 매 요청에서 서버가 전용 Bearer의
+  SHA-256, 만료와 철회를 확인한다. 일반 앱 JWT, anon 키, 서비스 키를 클라이언트에 넣지 않는다.
+  등록부는 RLS를 켜고 앱 정책을 두지 않는다. 보안 점검의 정책 없음 안내는 의도한 차단이다.
+- 클라우드 교체로 인증 파일이 없으면 승인된 환경에서 `.venv/bin/python scripts/cloud/waterbe_cloud.py enroll-sql`을 실행한다.
+  새 난수는 저장소 밖 `/workspace/.waterbe-mcp/client`에 0600으로 보관하고 등록 SQL만 출력한다.
+  해당 환경 등록 권한을 확인한 뒤 연결된 Supabase의 프로젝트 관리자 도구로 해당 SQL을 실행한다.
+  원문을 채팅·Git·환경 이미지에 복사하지 않는다. 만료는 등록 후 30일이다. 재실행은 기존 등록을 연장하지 않는다.
+  교체 시 관리자 권한으로 기존 해시 한 건만 `revoked_at=now()`로 철회하고 새 환경에서 새로 등록한다.
+- 이 컴퓨터의 Codex CLI 등록은 아래와 같다. 새 클라우드나 대화에서 자동 로드된다고 가정하지 않는다.
+  프록시 환경에서는 해당 서버 설정에 `env_vars = ["HTTPS_PROXY","HTTP_PROXY","NO_PROXY","SSL_CERT_FILE"]`을 지정한다.
+  접속 장애 시 원래 Supabase 관리자 연결에서 `select waterbe_mcp.backup_status()`로 백업만 별도 확인할 수 있다.
+
+```bash
+codex mcp add waterbe-cloud -- "$PWD/.venv/bin/python" "$PWD/scripts/cloud/waterbe_cloud.py" stdio
+.venv/bin/python scripts/cloud/check_waterbe_cloud.py
+.venv/bin/python scripts/cloud/check_waterbe_cloud.py --stdio
+```
+
+[검사](../../scripts/cloud/check_waterbe_cloud.py)는 인증 거절, 잘못된 입력, 기능 목록과 실제 조회를 검증한다.
+클라우드 접속 실패 시 임의로 권한을 풀거나 다른 PC로 쓰기를 재시도하지 않는다.
+중단하려면 해당 클라이언트 권한을 철회한다. 기존 백업과 씽크패드 MCP에는 영향이 없다.
+
+## 기존 씽크패드 경로
 
 원본 지침은 AGENTS.md → WATERBE_GUIDE.md → 담당 지침이다. 기능 등록 원본은
 config/api_catalog.json, 실행 원본은 scripts/waterbe_api.py다. MCP는 이를 재사용한다.
@@ -108,6 +161,13 @@ MCP 연결 완료는 해당 기능을 사용할 수 있다는 뜻이며 임의 �
   기존 명령 실행 도구로 동일 MCP를 사용하는 방식이며 새 AI나 별도 업무 로직이 아니다.
 
 ## 검증과 운영 기록
+
+- 2026-12-17 KST `waterbe-mcp-cloud-20261217-v2`. Supabase의 `waterbe-mcp` v2와
+  비공개 마이그레이션 `20261217144952_waterbe_cloud_mcp` 적용. 로컬 CLI가 생성한 파일과
+  원격 적용 시각이 다르므로 같은 이름의 SQL을 재적용하지 않는다.
+  원격 12개 조회와 STDIO 5개 도구, 잘못된 인증·입력 거절을 확인했다. 첫 날짜별 이력 조회의
+  시간 초과는 매장·기능·관측일 인덱스 조회로 해결했다. 23:57 KST에 매장 보관 자료 전송 대기 0건 확인.
+  12개 SQLite의 동등성, 독립 복원, 실장비 명령, 두 PC 동시 종료는 시험하지 않았다.
 
 - 2026-10-21 기존 Telegram `waterbe` 대화의 CLI→동일 MCP 연결 및 시스템 점검:
   [운영 검증 기록](../plans/SYSTEM_AUDIT_2026-10-21_MCP_TELEGRAM.md).
