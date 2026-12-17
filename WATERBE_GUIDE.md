@@ -40,6 +40,7 @@
 
 | 업무 | 지침 |
 | --- | --- |
+| 세 프로젝트 작업·운영 상태 통합 조회, 변경 영향과 배포 전 호환성 | [세 프로젝트 연동 점검](docs/guides/PROJECT_INTEGRATION_GUIDE.md) |
 | CASPi·중앙 프로그램 버전·실행 파일 대조 | [프로그램 버전 관리](docs/guides/PROGRAM_VERSION_GUIDE.md) |
 | Codex Cloud 새 채팅·개발 도구 복원·시코드 디버그 APK 검사 | [클라우드 개발 환경](docs/guides/CLOUD_DEVELOPMENT_GUIDE.md) |
 | AI 공통 지침·기능 발견·클라우드 MCP 연결과 이전 PC 경로 | [워터비 MCP 지침](docs/guides/WATERBE_MCP_GUIDE.md) |

@@ -16,6 +16,10 @@ Codex Cloud의 `/workspace`에서 워터비 개발을 시작하거나 재개할 
 작업이 끝나면 [관련 지침 갱신과 연결 검사](docs/guides/GUIDE_MAINTENANCE_GUIDE.md#업무-변경과-지침을-함께-완료하기)를 함께 수행한다.
 문서·코드·검증 자료의 공유 범위는 [GitHub 관리 지침](docs/guides/GITHUB_MANAGEMENT_GUIDE.md)을 따른다.
 
+저울·매장·Supabase·앱 연동 변경은 [세 프로젝트 연동 점검](docs/guides/PROJECT_INTEGRATION_GUIDE.md)을
+따른다. 관련 프로젝트와 영향을 먼저 확인하고 작업 전후에 `python scripts/check_waterbe.py --project waterbe`를 실행한다.
+운영 반영 전에는 `--mode release`로 세 커밋을 대조한다.
+
 ## 공통 원칙
 
 - 업무를 시작할 때 해당 기준이 지침에 있는지 먼저 확인한다. 지침에 없는 기준을
