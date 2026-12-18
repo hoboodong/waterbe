@@ -1,0 +1,56 @@
+-- Synthetic database with only the relations used by the service functions.
+create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create schema caspi_link;
+create function auth.uid() returns uuid language sql as $$ select null::uuid $$;
+create function auth.role() returns text language sql as $$ select current_setting('fixture.role') $$;
+set fixture.role = 'service_role';
+create function public.append_waterbe_history(jsonb) returns void language sql as $$ select $$;
+create table caspi_operation_receipts(operation_id uuid,store_id text,receipt_hash text,operation jsonb,published_by uuid,published_at timestamptz);
+create table caspi_receipt_deliveries(operation_id uuid,delivery_route text,execution_route text,receipt_hash text,delivered_at timestamptz);
+create table caspi_remote_read_requests(operation_id uuid,store_id text,caspi_store_id text,command text,request jsonb,status text,worker_id text,lease_until timestamptz,receipt jsonb,error_code text,created_at timestamptz,started_at timestamptz,completed_at timestamptz,updated_at timestamptz,attempt_count integer,next_attempt_at timestamptz);
+create table scale_controller_status(controller_id text,instance_id uuid,state text,started_at timestamptz,heartbeat_at timestamptz,store_ids text[],current_request_id uuid,detail_code text);
+create table scale_product_change_progress(id bigint,request_id uuid,store_id text,stage text,occurred_at timestamptz,detail_code text,operation_id uuid);
+create table scale_product_change_requests(id uuid,store_id text,department_number integer,plu_number integer,expected_fields jsonb,requested_fields jsonb,status text,requested_at timestamptz,claimed_at timestamptz,verified_at timestamptz,lease_token uuid,result_fields jsonb,failure_code text,failure_message text,retryable boolean,client_request_id uuid,base_content_sha256 text,recovery_state text,recovery_available_at timestamptz,recovery_attempts integer,recovery_detail_code text,recovery_requested_at timestamptz,readback_matched boolean);
+create table scale_product_snapshots_mia(department_number integer,plu_number bigint,snapshot_schema_version integer,snapshot_hash_algorithm text,field_profile_id text,snapshot_sha256 text,source_backup_sha256 text,source_payload_sha256 text,captured_at timestamptz,fields jsonb,additional_fields jsonb,created_at timestamptz,updated_at timestamptz);
+create table scale_refresh_requests(store_id text,requested_at timestamptz,processed_at timestamptz,status text,claimed_at timestamptz,completed_at timestamptz,lease_token uuid,failure_code text,failure_message text,retryable boolean);
+create table scale_sync_store_status(app_store_id text,controller_store_id text,content_sha256 text,last_full_verified_at timestamptz,published_snapshot_sha256 text,published_at timestamptz,record_count integer,last_error_code text,last_error_at timestamptz,updated_at timestamptz);
+create table scale_text_change_progress(id bigint,request_id uuid,store_id text,stage text,occurred_at timestamptz,detail_code text,operation_id uuid);
+create table scale_text_change_requests(id uuid,store_id text,text_type text,text_number integer,operation text,expected_presence text,expected_content text,requested_content text,status text,requested_at timestamptz,claimed_at timestamptz,completed_at timestamptz,lease_token uuid,actual_presence text,actual_content text,verification_evidence jsonb,failure_code text,failure_message text,retryable boolean,write_started boolean,rollback_status text,rollback_evidence jsonb,client_request_id uuid);
+create table scale_text_refresh_requests(id uuid,store_id text,text_type text,status text,requested_at timestamptz,base_snapshot_captured_at timestamptz,claimed_at timestamptz,completed_at timestamptz,lease_token uuid,failure_code text,failure_message text,retryable boolean);
+create table scale_text_snapshot_versions(store_id text,text_type text,captured_at timestamptz,snapshot_sha256 text,record_count integer,updated_at timestamptz);
+create table scale_text_snapshots(store_id text,text_type text,text_number integer,content text,presence text,captured_at timestamptz,payload_sha256 text,bcc integer,updated_at timestamptz);
+create table caspi_link.devices(store_id text,pi text,key_hash text,mode text,last_seen timestamptz,verified_at timestamptz,revision text);
+create table caspi_link.jobs(op uuid,store_id text,kind text,request_id uuid,lease uuid,task jsonb,dispatched_at timestamptz,created_at timestamptz,finished_at timestamptz,result text,receipt_hash text,reason text);
+create table caspi_link.read_tasks(op uuid,store_id text,kind text,token uuid,data jsonb,created_at timestamptz,finished_at timestamptz,result text,reason text,proof text);
+create table caspi_link.service_state(store_id text,mode text,revision text,seen_at timestamptz,last_sync timestamptz,last_backup timestamptz,last_collection timestamptz,last_full timestamptz,last_full_attempt timestamptz,last_error text,fault_at timestamptz,verified_at timestamptz,cursors jsonb,latest_digest text,last_read_at timestamptz);
+alter table caspi_link.devices add primary key(store_id);
+alter table caspi_link.service_state add primary key(store_id);
+alter table caspi_link.jobs add primary key(op), add unique(kind,request_id), alter created_at set default clock_timestamp();
+create unique index one_job on caspi_link.jobs(store_id) where finished_at is null;
+alter table caspi_link.read_tasks add primary key(op), alter created_at set default clock_timestamp();
+create unique index one_task on caspi_link.read_tasks(store_id, (kind='read')) where finished_at is null;
+alter table caspi_operation_receipts add primary key(operation_id), alter published_at set default clock_timestamp();
+alter table caspi_receipt_deliveries add primary key(operation_id,delivery_route);
+alter table scale_controller_status add primary key(controller_id);
+alter table scale_product_change_progress add unique(request_id,stage);
+alter table scale_text_change_progress add unique(request_id,stage);
+alter table scale_text_snapshots add primary key(store_id,text_type,text_number);
+alter table scale_text_snapshot_versions add primary key(store_id,text_type);
+alter table scale_product_change_requests add primary key(id), alter requested_at set default clock_timestamp();
+alter table scale_text_change_requests add primary key(id), alter requested_at set default clock_timestamp();
+alter table scale_refresh_requests add primary key(store_id);
+alter table caspi_remote_read_requests add primary key(operation_id);
+create table scale_product_snapshots_mapo(like scale_product_snapshots_mia);
+create table scale_product_snapshots_wolgye(like scale_product_snapshots_mia);
+create table scale_product_snapshots_wangsimni(like scale_product_snapshots_mia);
+create table scale_product_snapshots_mooner(like scale_product_snapshots_mia);
+insert into caspi_link.devices(store_id,pi,key_hash,mode,last_seen)
+  select site,pi,encode(sha256(convert_to(repeat('a',64),'utf8')),'hex'),'live',now()
+  from (values ('mapo','mapo2'),('mia','mia2'),('mooner','mooner2'),('wangsimni','wangsim2'),('wolgye','wolgye2')) as stores(site,pi);
+insert into caspi_link.service_state(store_id,mode,seen_at,last_full,last_full_attempt)
+  select store_id,'live',now(),now()-interval '10 seconds',now()-interval '30 seconds' from caspi_link.devices;
+insert into scale_sync_store_status(app_store_id,controller_store_id,record_count,published_snapshot_sha256,content_sha256,last_full_verified_at)
+  select store_id,pi,1,repeat('d',64),repeat('e',64),now()-interval '1 minute' from caspi_link.devices;
