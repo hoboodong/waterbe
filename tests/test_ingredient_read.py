@@ -25,7 +25,7 @@ class TestIngredientScan(unittest.TestCase):
     def setUp(self):
         self.calls = []
         self.fail = {4}
-        self.error = 'text_absence_not_verified'
+        self.error = 'text_unknown_data_e95'
         self.mutate = lambda v: None
 
     def cli(self, wire):
@@ -33,10 +33,14 @@ class TestIngredientScan(unittest.TestCase):
         self.assertEqual(wire['store_id'], 'demo')
         number = wire['text_number']
         self.calls.append(number)
+        if number in self.fail and self.error == 'text_next_number':
+            return dict(status='failed', error_code=self.error, receipt_hash='f' * 64,
+                        text_evidence=dict(text_number=number, text_type=wire['text_type'],
+                                           response_number=59, payload_sha256='a' * 64))
         if number in self.fail:
             return dict(status='failed', error_code=self.error, receipt_hash='f' * 64)
         payload = bytes([number])
-        v = dict(text_type=wire['text_type'], text_number=number, exists=True,
+        v = dict(text_type=wire['text_type'], text_number=number, response_number=number, exists=True,
                  text='test', payload_base64=base64.b64encode(payload).decode(),
                  payload_sha256=sha(payload), bcc=number, bcc_valid=True)
         self.mutate(v)
@@ -56,15 +60,19 @@ class TestIngredientScan(unittest.TestCase):
 
     def test_only_confirmed_absence_is_missing(self):
         self.fail.clear()
-        self.mutate = lambda v: v.update(exists=False, error_code='0x99')
+        self.mutate = lambda v: v.update(exists=False, error_code='0x99', response_number=None,
+                                           payload_base64=base64.b64encode(b'R31:E99'), payload_sha256=sha(b'R31:E99'))
         self.assertEqual(self.run_scan()['entries'][3]['presence'], 'missing')
         self.mutate = lambda v: v.update(exists=False, error_code='0x95')
         with self.assertRaises(ValueError):
             self.run_scan()
 
     def test_no_bypass(self):
-        with self.assertRaises(ValueError):
-            self.run_scan('advertising')
+        self.error = 'text_next_number'
+        self.fail = set(range(1, 11))
+        ads = self.run_scan('advertising')['entries']
+        self.assertTrue(all(e['response_number']==59 and e['presence']=='unverified' and 'content' not in e for e in ads))
+        self.error = 'text_unknown_data_e95'
         self.fail = set(range(1, 11))
         with self.assertRaises(ValueError):
             self.run_scan()
@@ -73,7 +81,7 @@ class TestIngredientScan(unittest.TestCase):
             self.run_scan()
         self.fail.clear()
         for change in (dict(bcc_valid=False), dict(bcc=0), dict(payload_sha256='bad'),
-                       dict(text_number=2), dict(text_type='advertising')):
+                       dict(text_number=2), dict(response_number=11), dict(response_number=None), dict(text_type='advertising')):
             self.mutate = lambda v: v.update(change)
             with self.assertRaises(ValueError):
                 self.run_scan()

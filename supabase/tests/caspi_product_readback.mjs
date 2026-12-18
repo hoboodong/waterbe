@@ -123,7 +123,7 @@ try {
   assert.equal((await single("select caspi_link.full_due('none',now()-interval '28 min',now()-interval '28 min') due")).due,true);
   assert.equal((await single("select caspi_link.full_due('none',now()-interval '26 min',now()-interval '26 min') due")).due,false);
 
-  async function runText(text_type,mode) {
+  async function runText(text_type,mode,wrongNumber=false) {
     const op=randomUUID(), text_number=1, requested_content='시험';
     const args={text_type,text_number,operation:'upsert',expected_presence:'value',expected_content:mode==='unchanged'?requested_content:'이전',requested_content};
     await run("insert into scale_text_change_requests(id,store_id,status,text_type,text_number,operation,expected_presence,expected_content,requested_content) values($1,$2,'pending',$3,1,'upsert','value',$4,$5)",op,site.store_id,text_type,args.expected_content,requested_content);
@@ -131,12 +131,18 @@ try {
     assert.equal(task.op,op);
     assert.equal((await exchange('start',{op})).execute,true);
     const ids={operation_id:op,store_id:site.pi,origin:'central_remote',command:'write_text'};
-    const after={text_type,text_number,text:requested_content,presence:'value',bcc_valid:true,bcc:42,payload_sha256:'c'.repeat(64)};
+    const after={text_type,text_number,response_number:wrongNumber?59:text_number,text:requested_content,presence:'value',bcc_valid:true,bcc:42,payload_sha256:'c'.repeat(64)};
     const receipt={...ids,type:'response',protocol_version:1,status:'succeeded',device_id:'fixture',
       completed_at:new Date().toISOString(),receipt_hash:'b'.repeat(64),read_back_verified:true,
       result:{mode,text_type,text_number,read_back_verified:true,after,before:mode==='unchanged'?after:{...after,text:'이전'},
         acknowledgements:mode==='unchanged'?[]:['OK']}};
-    assert.equal((await exchange('finish',{op,wire:{...ids,...args},receipt})).result,'succeeded');
+    const outcome=await exchange('finish',{op,wire:{...ids,...args},receipt});
+    if(wrongNumber) {
+      assert.equal(outcome.result,'failed');
+      assert.equal((await single('select reason from caspi_link.jobs where op=$1',[op])).reason,'outcome_unknown');
+      return;
+    }
+    assert.equal(outcome.result,'succeeded');
     const r=await single('select * from scale_text_change_requests where id=$1',[op]);
     assert.equal(r.actual_content,requested_content);
     assert.equal(r.verification_evidence.ack_verified,mode==='applied');
@@ -212,6 +218,7 @@ try {
     value.captured_at=(await single('select clock_timestamp() stamp')).stamp.toISOString();
     assert.equal((await service('finish',{op:retry.op,value})).result,'succeeded');
     assert.equal((await sync()).last_error_code,null);
+    await runText('ingredient','applied',true);
     await runText('ingredient','applied');
     await runText('advertising','unchanged');
     for(const command of ['collect_aggregate','aggregate_day','reconcile_write'])await readRetry(command);
@@ -230,47 +237,55 @@ try {
     assert.equal(await writePoll(),'idle');
     assert.equal((await single("select state from caspi_link.lane_status where store_id=$1 and lane='product'",[s])).state,'warning');
     assert.equal((await single("select state from caspi_link.lane_status where store_id=$1 and lane='text'",[s])).state,'normal');
-    const scan = async (edit, type='ingredient') => {
+    const scan = async (edit, type='ingredient', version=2) => {
       const op=randomUUID();
       await run("insert into scale_text_refresh_requests(id,store_id,text_type,status,requested_at) values($1,$2,$3,'pending',now()-interval '1 second')",op,s,type);
       const task=await service('claim',{lane:'full'});
       assert.equal(task.kind,'text');
-      const entries=Array.from({length:10},(_,i)=>({number:i+1,presence:'value',content:'확인',payload_sha256:'8'.repeat(64),bcc:23}));
+      const entries=Array.from({length:10},(_,i)=>({number:i+1,response_number:i+1,presence:'value',content:'확인',payload_sha256:'8'.repeat(64),bcc:23}));
       edit(entries);
       await db.exec("select pg_sleep(0.005)");
-      const value={pi:site.pi,text_type:type,captured_at:(await single('select clock_timestamp() t')).t.toISOString(),snapshot_hash:'7'.repeat(64),entries};
+      const value={pi:site.pi,text_identity_version:version,text_type:type,captured_at:(await single('select clock_timestamp() t')).t.toISOString(),snapshot_hash:'7'.repeat(64),entries};
       const result=await service('finish',{op,value});
       assert.equal(result.result,'failed');
       assert.equal((await service('finish',{op,value})).result,'failed');
       return single("select failure_code,retryable from scale_text_refresh_requests where id=$1",[op]);
     };
-    const mark=number=>({number,presence:'unverified',error_code:'text_absence_not_verified',receipt_hash:'6'.repeat(64)});
+    const mark=number=>({number,presence:'unverified',error_code:'text_unknown_data_e95',receipt_hash:'6'.repeat(64)});
+    const gap=(n,next,digest='b')=>({...mark(n),error_code:'text_next_number',response_number:next,observed_sha256:digest.repeat(64)});
     const fourth=entries=>{entries[3]=mark(4)};
+    const sparse=entries=>{fourth(entries);for(let i=4;i<10;i++)entries[i]=gap(i+1,11)};
+    const ads=entries=>entries.forEach((_,i)=>entries[i]=gap(i+1,59));
+    assert.equal((await scan(()=>{},'ingredient',1)).failure_code,'snapshot_conflict');
     const slots=()=>run("select text_number,presence,content from scale_text_snapshots where store_id=$1 and text_type='ingredient' order by text_number",s);
     const beforeErrors=(await slots()).rows;
     for(const edit of [
+      a=>{a[4].response_number=11},
+      a=>{delete a[3].response_number},
+      a=>{a[3]=gap(4,4)},
+      a=>{a[3]=gap(4,1001)},
       a=>a.fill(null).forEach((_,i)=>a[i]=mark(i+1)),
       a=>{a[3]={...mark(4),content:'오류'}},
       a=>{a[3]=mark(5)},
       a=>{a[3]={...mark(4),receipt_hash:null}},
       a=>{a[3]={...mark(4),error_code:'timeout'}}
     ]) assert.equal((await scan(edit)).failure_code,'snapshot_conflict');
-    assert.equal((await scan(fourth,'advertising')).failure_code,'snapshot_conflict');
+    assert.equal((await scan(a=>{a[3]=gap(4,100)},'advertising')).failure_code,'snapshot_conflict');
     assert.deepEqual((await slots()).rows,beforeErrors);
-    assert.deepEqual(await scan(fourth),{failure_code:'text_slot_unverified',retryable:false});
+    assert.deepEqual(await scan(sparse),{failure_code:'text_slot_unverified',retryable:false});
     const observedSlots=(await slots()).rows;
-    assert.equal(observedSlots.filter(x=>x.content==='확인').length,9);
+    assert.equal(observedSlots.filter(x=>x.content==='확인').length,3);
     assert.deepEqual(observedSlots[3],{text_number:4,presence:'decode_error',content:null});
-    assert.equal(observedSlots[9].content,'확인');
+    assert.ok(observedSlots.slice(3).every(x=>x.content===null && x.presence==='decode_error'));
     assert.equal((await single("select state from caspi_link.lane_status where store_id=$1 and lane='text_refresh' and text_type='ingredient'",[s])).state,'warning');
     for(const text_type of ['ingredient','advertising']) {
       const id=randomUUID();
       await run("insert into scale_text_refresh_requests(id,store_id,text_type,status,requested_at) values($1,$2,$3,'pending',now()-interval '1 second')",id,s,text_type);
       const task=await service('claim',{lane:'full'});
       assert.equal(task.kind,'text');
-      const entries=Array.from({length:10},(_,i)=>({number:i+1,presence:'value',content:'시험',payload_sha256:'b'.repeat(64),bcc:23}));
+      const entries=Array.from({length:10},(_,i)=>({number:i+1,response_number:i+1,presence:'value',content:'시험',payload_sha256:'b'.repeat(64),bcc:23}));
       await db.exec("select pg_sleep(0.005)");
-      const v={pi:site.pi,text_type,captured_at:(await single('select clock_timestamp() t')).t.toISOString(),snapshot_hash:'9'.repeat(64),entries};
+      const v={pi:site.pi,text_identity_version:2,text_type,captured_at:(await single('select clock_timestamp() t')).t.toISOString(),snapshot_hash:'9'.repeat(64),entries};
       assert.equal((await service('finish',{op:id,value:v})).result,'succeeded');
       assert.equal((await single("select count(*) n from scale_text_snapshots where store_id=$1 and text_type=$2",[s,text_type])).n,10);
     }
@@ -281,6 +296,9 @@ try {
 
     const states=await single("select jsonb_object_agg(text_type,state) summary from caspi_link.lane_status where store_id=$1 and lane='text_refresh'",[s]);
     assert.deepEqual(states.summary,{ingredient:'warning',advertising:'normal'});
+    assert.equal((await scan(a=>a.forEach((_,i)=>a[i]=gap(i+1,59,'c')),'advertising')).failure_code,'snapshot_conflict');
+    assert.deepEqual(await scan(ads,'advertising'),{failure_code:'text_slot_unverified',retryable:false});
+    assert.equal((await single("select count(*) n from scale_text_snapshots where store_id=$1 and text_type='advertising' and presence='decode_error' and content is null",[s])).n,10);
     const action=await prepare('applied');
     await finish(action);
     assert.equal((await single("select state from caspi_link.lane_status where store_id=$1 and lane='product'",[s])).state,'normal');
